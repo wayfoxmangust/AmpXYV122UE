@@ -1,1 +1,0 @@
-*** command 'lshal debug -E vendor.mediatek.hardware.composer_ext@1.0::IComposerExt/default' failed: exit code 128
