@@ -120,6 +120,11 @@ class BleController(private val mainHandler: Handler) {
     var onInputChanged: ((Int) -> Unit)? = null
     var onVolumeChanged: ((Int) -> Unit)? = null
 
+    // Соединение полностью готово к отправке команд:
+    // GATT открыт, характеристика найдена, подписка на ответы включена
+    val isReady: Boolean
+        get() = gatt != null && tx != null && subscribed
+
     private fun log(msg: String) = diag(msg, onLog)
 
     private fun safe(block: () -> Unit) {
@@ -399,8 +404,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun App() {
     val context = LocalContext.current
-    val mainHandler = remember { Handler(Looper.getMainLooper()) }
-    val ble = remember { BleController(mainHandler) }
+    // Единый контроллер на весь процесс: приложение и сервис пользуются одним соединением
+    val ble = remember { BleHub.obtain() }
 
     val logs = remember { mutableStateListOf("Готов к работе") }
     var status by remember { mutableStateOf("Не подключено") }

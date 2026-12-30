@@ -1,0 +1,16 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Фон: полупрозрачная тёмная дорожка на всю высоту -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="#33222233" />
+        </shape>
+    </item>
+    <!-- Прогресс: розовая полоса, обрезанная по уровню громкости -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <solid android:color="#FF69B4" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
