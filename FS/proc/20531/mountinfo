@@ -1,0 +1,129 @@
+7197 7196 254:10 / / ro,relatime master:1 - ext4 /dev/block/dm-10 ro,seclabel
+7198 7197 0:16 / /dev rw,nosuid,relatime master:2 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+7199 7198 0:17 / /dev/pts rw,relatime master:3 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+7200 7198 0:24 / /dev/blkio rw,nosuid,nodev,noexec,relatime master:15 - cgroup none rw,blkio
+7201 7198 0:26 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime master:17 - cgroup none rw,cpu
+7202 7198 0:27 / /dev/cpuset rw,nosuid,nodev,noexec,relatime master:18 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+7203 7198 0:28 / /dev/memcg rw,nosuid,nodev,noexec,relatime master:19 - cgroup none rw,memory
+7204 7198 0:29 / /dev/binderfs rw,relatime master:22 - binder binder rw,max=1048576,stats=global
+7205 7198 0:33 / /dev/usb-ffs/adb rw,relatime master:30 - functionfs adb rw
+7206 7198 0:34 / /dev/usb-ffs/mtp rw,relatime master:31 - functionfs mtp rw
+7207 7198 0:35 / /dev/usb-ffs/ptp rw,relatime master:32 - functionfs ptp rw
+7208 7197 0:18 / /proc rw,relatime master:4 - proc proc rw,gid=3009,hidepid=invisible
+7209 7197 0:19 / /sys rw,relatime master:5 - sysfs sysfs rw,seclabel
+7210 7209 0:14 / /sys/fs/selinux rw,relatime master:6 - selinuxfs selinuxfs rw
+7211 7209 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime master:16 - cgroup2 none rw,memory_recursiveprot
+7212 7209 0:10 / /sys/kernel/tracing rw,relatime master:20 - tracefs tracefs rw,seclabel,gid=3012
+7213 7209 0:30 / /sys/fs/fuse/connections rw,relatime master:23 - fusectl none rw
+7214 7209 0:31 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime master:24 - bpf none rw
+7215 7209 0:32 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime master:25 - pstore pstore rw,seclabel
+7216 7197 0:20 / /mnt rw,nosuid,nodev,noexec,relatime master:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+7217 7216 0:20 /user /mnt/installer rw,nosuid,nodev,noexec,relatime master:13 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+7218 7217 0:118 / /mnt/installer/0/emulated rw,nosuid,nodev,noexec,noatime master:37 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+7219 7218 254:45 /media/0/Android/data /mnt/installer/0/emulated/0/Android/data rw,nosuid,nodev,noatime master:38 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7220 7218 254:45 /media/0/Android/obb /mnt/installer/0/emulated/0/Android/obb rw,nosuid,nodev,noatime master:40 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7221 7216 0:20 /user /mnt/androidwritable rw,nosuid,nodev,noexec,relatime master:14 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+7222 7221 0:118 / /mnt/androidwritable/0/emulated rw,nosuid,nodev,noexec,noatime master:36 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+7223 7222 254:45 /media/0/Android/data /mnt/androidwritable/0/emulated/0/Android/data rw,nosuid,nodev,noatime master:39 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7224 7222 254:45 /media/0/Android/obb /mnt/androidwritable/0/emulated/0/Android/obb rw,nosuid,nodev,noatime master:41 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7225 7216 8:46 / /mnt/vendor/protect_f rw,nosuid,nodev,noatime master:26 - ext4 /dev/block/by-name/protect1 rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+7226 7216 8:47 / /mnt/vendor/protect_s rw,nosuid,nodev,noatime master:27 - ext4 /dev/block/by-name/protect2 rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+7227 7216 8:38 / /mnt/vendor/nvdata rw,nosuid,nodev,noatime master:28 - ext4 /dev/block/by-name/nvdata rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+7228 7216 8:37 / /mnt/vendor/nvcfg rw,nosuid,nodev,noatime master:29 - ext4 /dev/block/by-name/nvcfg rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+7229 7216 0:118 / /mnt/user/0/emulated rw,nosuid,nodev,noexec,noatime master:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+7230 7229 254:45 /media/0/Android/data /mnt/user/0/emulated/0/Android/data rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7231 7229 254:45 /media/0/Android/obb /mnt/user/0/emulated/0/Android/obb rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7232 7216 254:45 /media /mnt/pass_through/0/emulated rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7233 7197 8:45 / /metadata rw,nosuid,nodev,noatime master:8 - ext4 /dev/block/by-name/metadata rw,seclabel,discard
+7234 7197 254:11 / /vendor ro,relatime master:9 - ext4 /dev/block/dm-11 ro,seclabel
+7235 7197 254:12 / /product ro,relatime master:10 - ext4 /dev/block/dm-12 ro,seclabel
+7236 7197 254:13 / /vendor_dlkm ro,relatime master:11 - ext4 /dev/block/dm-13 ro,seclabel
+7237 7197 254:14 / /odm_dlkm ro,relatime master:12 - ext4 /dev/block/dm-14 ro,seclabel
+7238 7197 0:21 / /apex rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+7239 7238 7:56 / /apex/com.android.i18n@1 ro,nodev,noatime - ext4 /dev/block/loop7 ro,dirsync,seclabel
+7240 7238 7:56 / /apex/com.android.i18n ro,nodev,noatime - ext4 /dev/block/loop7 ro,dirsync,seclabel
+7241 7238 7:64 / /apex/com.android.vndk.v31@1 ro,nodev,noatime - ext4 /dev/block/loop8 ro,dirsync,seclabel
+7242 7238 254:44 / /apex/com.android.adservices@373040040 ro,nodev,noatime - ext4 /dev/block/dm-44 ro,dirsync,seclabel
+7243 7238 7:64 / /apex/com.android.vndk.v31 ro,nodev,noatime - ext4 /dev/block/loop8 ro,dirsync,seclabel
+7244 7238 254:44 / /apex/com.android.adservices ro,nodev,noatime - ext4 /dev/block/dm-44 ro,dirsync,seclabel
+7245 7238 254:41 / /apex/com.android.uwb@373041200 ro,nodev,noatime - ext4 /dev/block/dm-41 ro,dirsync,seclabel
+7246 7238 254:41 / /apex/com.android.uwb ro,nodev,noatime - ext4 /dev/block/dm-41 ro,dirsync,seclabel
+7247 7238 254:40 / /apex/com.android.extservices@373040043 ro,nodev,noatime - ext4 /dev/block/dm-40 ro,dirsync,seclabel
+7248 7238 254:36 / /apex/com.android.mediaprovider@373041980 ro,nodev,noatime - ext4 /dev/block/dm-36 ro,dirsync,seclabel
+7249 7238 7:96 / /apex/com.android.btservices@339990000 ro,nodev,noatime - ext4 /dev/block/loop12 ro,dirsync,seclabel
+7250 7238 254:36 / /apex/com.android.mediaprovider ro,nodev,noatime - ext4 /dev/block/dm-36 ro,dirsync,seclabel
+7251 7238 254:40 / /apex/com.android.extservices ro,nodev,noatime - ext4 /dev/block/dm-40 ro,dirsync,seclabel
+7252 7238 7:96 / /apex/com.android.btservices ro,nodev,noatime - ext4 /dev/block/loop12 ro,dirsync,seclabel
+7253 7238 254:35 / /apex/com.android.ondevicepersonalization@373040040 ro,nodev,noatime - ext4 /dev/block/dm-35 ro,dirsync,seclabel
+7254 7238 254:35 / /apex/com.android.ondevicepersonalization ro,nodev,noatime - ext4 /dev/block/dm-35 ro,dirsync,seclabel
+7255 7238 254:32 / /apex/com.android.ipsec@373040040 ro,nodev,noatime - ext4 /dev/block/dm-32 ro,dirsync,seclabel
+7256 7238 254:32 / /apex/com.android.ipsec ro,nodev,noatime - ext4 /dev/block/dm-32 ro,dirsync,seclabel
+7257 7238 7:128 / /apex/com.android.vndk.v33@1 ro,nodev,noatime - ext4 /dev/block/loop16 ro,dirsync,seclabel
+7258 7238 7:128 / /apex/com.android.vndk.v33 ro,nodev,noatime - ext4 /dev/block/loop16 ro,dirsync,seclabel
+7259 7238 254:33 / /apex/com.android.wifi@373041260 ro,nodev,noatime - ext4 /dev/block/dm-33 ro,dirsync,seclabel
+7260 7238 254:33 / /apex/com.android.wifi ro,nodev,noatime - ext4 /dev/block/dm-33 ro,dirsync,seclabel
+7261 7238 254:37 / /apex/com.android.os.statsd@373041220 ro,nodev,noatime - ext4 /dev/block/dm-37 ro,dirsync,seclabel
+7262 7238 254:28 / /apex/com.android.neuralnetworks@373040040 ro,nodev,noatime - ext4 /dev/block/dm-28 ro,dirsync,seclabel
+7263 7238 254:39 / /apex/com.android.media@373041140 ro,nodev,noatime - ext4 /dev/block/dm-39 ro,dirsync,seclabel
+7264 7238 254:27 / /apex/com.android.cellbroadcast@373040140 ro,nodev,noatime - ext4 /dev/block/dm-27 ro,dirsync,seclabel
+7265 7238 254:39 / /apex/com.android.media ro,nodev,noatime - ext4 /dev/block/dm-39 ro,dirsync,seclabel
+7266 7238 254:28 / /apex/com.android.neuralnetworks ro,nodev,noatime - ext4 /dev/block/dm-28 ro,dirsync,seclabel
+7267 7238 254:37 / /apex/com.android.os.statsd ro,nodev,noatime - ext4 /dev/block/dm-37 ro,dirsync,seclabel
+7268 7238 254:27 / /apex/com.android.cellbroadcast ro,nodev,noatime - ext4 /dev/block/dm-27 ro,dirsync,seclabel
+7269 7238 7:160 / /apex/com.android.apex.cts.shim@1 ro,nodev,noatime - ext4 /dev/block/loop20 ro,dirsync,seclabel
+7270 7238 254:30 / /apex/com.android.conscrypt@373041220 ro,nodev,noatime - ext4 /dev/block/dm-30 ro,dirsync,seclabel
+7271 7238 254:30 / /apex/com.android.conscrypt ro,nodev,noatime - ext4 /dev/block/dm-30 ro,dirsync,seclabel
+7272 7238 7:160 / /apex/com.android.apex.cts.shim ro,nodev,noatime - ext4 /dev/block/loop20 ro,dirsync,seclabel
+7273 7238 254:31 / /apex/com.android.tzdata@335800000 ro,nodev,noatime - ext4 /dev/block/dm-31 ro,dirsync,seclabel
+7274 7238 254:31 / /apex/com.android.tzdata ro,nodev,noatime - ext4 /dev/block/dm-31 ro,dirsync,seclabel
+7275 7238 254:16 / /apex/com.android.scheduling@373040040 ro,nodev,noatime - ext4 /dev/block/dm-16 ro,dirsync,seclabel
+7276 7238 254:16 / /apex/com.android.scheduling ro,nodev,noatime - ext4 /dev/block/dm-16 ro,dirsync,seclabel
+7277 7238 7:200 / /apex/com.android.runtime@1 ro,nodev,noatime - ext4 /dev/block/loop25 ro,dirsync,seclabel
+7278 7238 7:200 / /apex/com.android.runtime ro,nodev,noatime - ext4 /dev/block/loop25 ro,dirsync,seclabel
+7279 7238 7:192 / /apex/com.android.vndk.v30@1 ro,nodev,noatime - ext4 /dev/block/loop24 ro,dirsync,seclabel
+7280 7238 7:192 / /apex/com.android.vndk.v30 ro,nodev,noatime - ext4 /dev/block/loop24 ro,dirsync,seclabel
+7281 7238 7:208 / /apex/com.google.mainline.primary.libs@331731000 ro,nodev,noatime - ext4 /dev/block/loop26 ro,dirsync,seclabel
+7282 7238 254:22 / /apex/com.android.resolv@373040040 ro,nodev,noatime - ext4 /dev/block/dm-22 ro,dirsync,seclabel
+7283 7238 254:22 / /apex/com.android.resolv ro,nodev,noatime - ext4 /dev/block/dm-22 ro,dirsync,seclabel
+7284 7238 254:20 / /apex/com.android.media.swcodec@373041580 ro,nodev,noatime - ext4 /dev/block/dm-20 ro,dirsync,seclabel
+7285 7238 254:20 / /apex/com.android.media.swcodec ro,nodev,noatime - ext4 /dev/block/dm-20 ro,dirsync,seclabel
+7286 7238 254:24 / /apex/com.google.mainline.primary.libs@351061000 ro,nodev,noatime - ext4 /dev/block/dm-24 ro,dirsync,seclabel
+7287 7238 254:21 / /apex/com.android.adbd@373041180 ro,nodev,noatime - ext4 /dev/block/dm-21 ro,dirsync,seclabel
+7288 7238 254:21 / /apex/com.android.adbd ro,nodev,noatime - ext4 /dev/block/dm-21 ro,dirsync,seclabel
+7289 7238 254:19 / /apex/com.android.tethering@373041100 ro,nodev,noatime - ext4 /dev/block/dm-19 ro,dirsync,seclabel
+7290 7238 254:18 / /apex/com.android.sdkext@373040040 ro,nodev,noatime - ext4 /dev/block/dm-18 ro,dirsync,seclabel
+7291 7238 254:19 / /apex/com.android.tethering ro,nodev,noatime - ext4 /dev/block/dm-19 ro,dirsync,seclabel
+7292 7238 254:18 / /apex/com.android.sdkext ro,nodev,noatime - ext4 /dev/block/dm-18 ro,dirsync,seclabel
+7293 7238 254:29 / /apex/com.android.art@373041800 ro,nodev,noatime - ext4 /dev/block/dm-29 ro,dirsync,seclabel
+7294 7238 254:29 / /apex/com.android.art ro,nodev,noatime - ext4 /dev/block/dm-29 ro,dirsync,seclabel
+7295 7238 254:15 / /apex/com.android.permission@373041740 ro,nodev,noatime - ext4 /dev/block/dm-15 ro,dirsync,seclabel
+7296 7238 254:15 / /apex/com.android.permission ro,nodev,noatime - ext4 /dev/block/dm-15 ro,dirsync,seclabel
+7297 7238 254:17 / /apex/com.android.appsearch@373041100 ro,nodev,noatime - ext4 /dev/block/dm-17 ro,dirsync,seclabel
+7298 7238 254:17 / /apex/com.android.appsearch ro,nodev,noatime - ext4 /dev/block/dm-17 ro,dirsync,seclabel
+7299 7238 0:21 /.default-apex-info-list.xml /apex/apex-info-list.xml rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+7300 7197 0:22 / /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+7301 7300 0:22 /default /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+7302 7197 0:15 / /config rw,nosuid,nodev,noexec,relatime master:21 - configfs none rw
+7303 7197 254:45 / /data rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7304 7303 254:45 /data /data/user/0 rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7305 7197 0:37 / /data_mirror rw,nosuid,nodev,noexec,relatime master:34 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=700,gid=1000
+7306 7305 254:45 /user /data_mirror/data_ce/null rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7307 7306 254:45 /data /data_mirror/data_ce/null/0 rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7308 7305 254:45 /user_de /data_mirror/data_de/null rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7309 7305 254:45 /misc/profiles/cur /data_mirror/cur_profiles rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7310 7305 254:45 /misc/profiles/ref /data_mirror/ref_profiles rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7311 7197 0:20 /user/0 /storage rw,nosuid,nodev,noexec,relatime master:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+7312 7311 0:118 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+7313 7312 254:45 /media/0/Android/data /storage/emulated/0/Android/data rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7314 7312 254:45 /media/0/Android/obb /storage/emulated/0/Android/obb rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7315 7303 0:254 / /data/data rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+7316 7303 0:255 / /data/user rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+7317 7303 0:256 / /data/user_de rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+7318 7317 254:45 /user_de/0/com.google.android.apps.restore /data/user_de/0/com.google.android.apps.restore rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7319 7315 254:45 /data/com.google.android.apps.restore /data/data/com.google.android.apps.restore rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7320 7317 254:45 /user_de/0/com.google.android.gms /data/user_de/0/com.google.android.gms rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7321 7315 254:45 /data/com.google.android.gms /data/data/com.google.android.gms rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7322 7303 0:257 / /data/misc/profiles/cur rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+7323 7303 0:258 / /data/misc/profiles/ref rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+7324 7322 254:45 /misc/profiles/cur/0/com.google.android.apps.restore /data/misc/profiles/cur/0/com.google.android.apps.restore rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+7325 7323 254:45 /misc/profiles/ref/com.google.android.apps.restore /data/misc/profiles/ref/com.google.android.apps.restore rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal

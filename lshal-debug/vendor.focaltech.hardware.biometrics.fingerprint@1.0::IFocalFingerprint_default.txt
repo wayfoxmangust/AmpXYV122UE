@@ -1,0 +1,1 @@
+*** command 'lshal debug -E vendor.focaltech.hardware.biometrics.fingerprint@1.0::IFocalFingerprint/default' failed: exit code 128

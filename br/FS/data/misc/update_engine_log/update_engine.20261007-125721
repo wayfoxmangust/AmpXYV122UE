@@ -1,0 +1,33 @@
+[1007/125721.345592] [INFO:main.cc(55)] A/B Update Engine starting
+[1007/125721.350348] [INFO:boot_control_android.cc(69)] Loaded boot control hidl hal.
+[1007/125721.363019] [ERROR:update_attempter_android.cc(935)] prefs_->GetInt64(kPrefsPreviousSlot, &previous_slot) failed.
+[1007/125721.363949] [INFO:update_attempter_android.cc(195)] OTAResult::NOT_ATTEMPTED
+[1007/125721.365391] [INFO:update_attempter_android.cc(1261)] Scheduling CleanupPreviousUpdateAction.
+[1007/125721.366365] [INFO:action_processor.cc(51)] ActionProcessor: starting CleanupPreviousUpdateAction
+[1007/125721.366986] [INFO:cleanup_previous_update_action.cc(150)] Starting/resuming CleanupPreviousUpdateAction
+[1007/125721.367900] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 1 for WaitBootCompleted
+[1007/125723.369987] [INFO:cleanup_previous_update_action.cc(113)] Executing task 1
+[1007/125723.371544] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 3 for WaitBootCompleted
+[1007/125725.373797] [INFO:cleanup_previous_update_action.cc(113)] Executing task 3
+[1007/125725.375185] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 4 for WaitBootCompleted
+[1007/125727.377777] [INFO:cleanup_previous_update_action.cc(113)] Executing task 4
+[1007/125727.378413] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 5 for WaitBootCompleted
+[1007/125729.381054] [INFO:cleanup_previous_update_action.cc(113)] Executing task 5
+[1007/125729.381952] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 6 for WaitBootCompleted
+[1007/125731.384842] [INFO:cleanup_previous_update_action.cc(113)] Executing task 6
+[1007/125731.386726] [INFO:cleanup_previous_update_action.cc(125)] CleanupPreviousUpdateAction scheduled task ID 7 for WaitBootCompleted
+[1007/125733.390070] [INFO:cleanup_previous_update_action.cc(113)] Executing task 7
+[1007/125733.392578] [INFO:cleanup_previous_update_action.cc(190)] Boot completed, waiting on markBootSuccessful()
+[1007/125733.399138] [INFO:snapshot.cpp(3766)] EnsureMetadataMounted does nothing in Android mode.
+[1007/125733.401076] [INFO:snapshot_stats.cpp(37)] Read merge statistics file failed: No such file or directory
+[1007/125733.402706] [INFO:cleanup_previous_update_action.cc(262)] Waiting for any previous merge request to complete. This can take up to several minutes.
+[1007/125733.404833] [INFO:snapshot.cpp(1047)] CheckMergeState for snapshots returned: 1
+[1007/125733.406419] [INFO:snapshot.cpp(1019)] ProcessUpdateState handling state: 1
+[1007/125733.407682] [ERROR:cleanup_previous_update_action.cc(313)] Previous update has not been completed, not cleaning up
+[1007/125733.408856] [INFO:cleanup_previous_update_action.cc(131)] Stopping/suspending/completing CleanupPreviousUpdateAction
+[1007/125733.414365] [INFO:cleanup_previous_update_action.cc(484)] Not reporting merge stats because state is Initiated
+[1007/125733.415708] [INFO:cleanup_previous_update_action.cc(131)] Stopping/suspending/completing CleanupPreviousUpdateAction
+[1007/125733.416934] [INFO:action_processor.cc(116)] ActionProcessor: finished last action CleanupPreviousUpdateAction with code ErrorCode::kSuccess
+[1007/125733.418132] [INFO:update_attempter_android.cc(566)] Processing Done.
+[1007/125733.419191] [INFO:update_attempter_android.cc(825)] Clearing update complete marker.
+[1007/125733.420940] [INFO:update_attempter_android.cc(721)] Terminating cleanup previous update.

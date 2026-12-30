@@ -1,0 +1,68 @@
+15 26 0:16 / /dev rw,nosuid,relatime shared:2 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+16 15 0:17 / /dev/pts rw,relatime shared:3 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+17 26 0:18 / /proc rw,relatime shared:4 - proc proc rw,gid=3009,hidepid=invisible
+18 26 0:19 / /sys rw,relatime shared:5 - sysfs sysfs rw,seclabel
+19 18 0:14 / /sys/fs/selinux rw,relatime shared:6 - selinuxfs selinuxfs rw
+20 26 0:20 / /mnt rw,nosuid,nodev,noexec,relatime shared:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+25 26 8:45 / /metadata rw,nosuid,nodev,noatime shared:8 - ext4 /dev/block/by-name/metadata rw,seclabel,discard
+26 24 254:10 / / ro,nodev,relatime shared:1 - ext4 /dev/block/dm-10 ro,seclabel
+27 26 254:11 / /vendor ro,relatime shared:9 - ext4 /dev/block/dm-11 ro,seclabel
+28 26 254:12 / /product ro,relatime shared:10 - ext4 /dev/block/dm-12 ro,seclabel
+29 26 254:13 / /vendor_dlkm ro,relatime shared:11 - ext4 /dev/block/dm-13 ro,seclabel
+30 26 254:14 / /odm_dlkm ro,relatime shared:12 - ext4 /dev/block/dm-14 ro,seclabel
+21 26 0:21 / /apex rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+22 26 0:22 / /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+31 20 0:20 /user /mnt/installer rw,nosuid,nodev,noexec,relatime shared:13 master:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+32 20 0:20 /user /mnt/androidwritable rw,nosuid,nodev,noexec,relatime shared:14 master:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+51 15 0:24 / /dev/blkio rw,nosuid,nodev,noexec,relatime shared:15 - cgroup none rw,blkio
+53 18 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:16 - cgroup2 none rw,memory_recursiveprot
+55 15 0:26 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime shared:17 - cgroup none rw,cpu
+57 15 0:27 / /dev/cpuset rw,nosuid,nodev,noexec,relatime shared:18 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+59 15 0:28 / /dev/memcg rw,nosuid,nodev,noexec,relatime shared:19 - cgroup none rw,memory
+61 22 0:22 /bootstrap /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+62 21 7:8 / /apex/com.android.tzdata@331314030 ro,nodev,noatime - ext4 /dev/block/loop1 ro,dirsync,seclabel
+63 21 7:8 / /apex/com.android.tzdata ro,nodev,noatime - ext4 /dev/block/loop1 ro,dirsync,seclabel
+64 21 7:24 / /apex/com.android.runtime@1 ro,nodev,noatime - ext4 /dev/block/loop3 ro,dirsync,seclabel
+65 21 7:0 / /apex/com.android.i18n@1 ro,nodev,noatime - ext4 /dev/block/loop0 ro,dirsync,seclabel
+66 21 7:24 / /apex/com.android.runtime ro,nodev,noatime - ext4 /dev/block/loop3 ro,dirsync,seclabel
+67 21 7:16 / /apex/com.android.vndk.v33@1 ro,nodev,noatime - ext4 /dev/block/loop2 ro,dirsync,seclabel
+68 21 7:0 / /apex/com.android.i18n ro,nodev,noatime - ext4 /dev/block/loop0 ro,dirsync,seclabel
+69 21 7:16 / /apex/com.android.vndk.v33 ro,nodev,noatime - ext4 /dev/block/loop2 ro,dirsync,seclabel
+70 21 7:32 / /apex/com.android.vndk.v31@1 ro,nodev,noatime - ext4 /dev/block/loop4 ro,dirsync,seclabel
+71 21 7:32 / /apex/com.android.vndk.v31 ro,nodev,noatime - ext4 /dev/block/loop4 ro,dirsync,seclabel
+72 21 0:21 /.bootstrap-apex-info-list.xml /apex/apex-info-list.xml rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755
+73 18 0:10 / /sys/kernel/tracing rw,relatime shared:20 - tracefs tracefs rw,seclabel,gid=3012
+75 26 0:15 / /config rw,nosuid,nodev,noexec,relatime shared:21 - configfs none rw
+77 15 0:29 / /dev/binderfs rw,relatime shared:22 - binder binder rw,max=1048576,stats=global
+79 18 0:30 / /sys/fs/fuse/connections rw,relatime shared:23 - fusectl none rw
+81 18 0:31 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime shared:24 - bpf none rw
+83 18 0:32 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime shared:25 - pstore pstore rw,seclabel
+85 20 8:46 / /mnt/vendor/protect_f rw,nosuid,nodev,noatime shared:26 - ext4 /dev/block/by-name/protect1 rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+87 20 8:47 / /mnt/vendor/protect_s rw,nosuid,nodev,noatime shared:27 - ext4 /dev/block/by-name/protect2 rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+89 20 8:38 / /mnt/vendor/nvdata rw,nosuid,nodev,noatime shared:28 - ext4 /dev/block/by-name/nvdata rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+91 20 8:37 / /mnt/vendor/nvcfg rw,nosuid,nodev,noatime shared:29 - ext4 /dev/block/by-name/nvcfg rw,seclabel,nodelalloc,noauto_da_alloc,commit=1
+93 26 0:20 /user/0 /storage rw,nosuid,nodev,noexec,relatime master:7 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=755,gid=1000
+95 15 0:33 / /dev/usb-ffs/adb rw,relatime shared:30 - functionfs adb rw
+97 15 0:34 / /dev/usb-ffs/mtp rw,relatime shared:31 - functionfs mtp rw
+99 15 0:35 / /dev/usb-ffs/ptp rw,relatime shared:32 - functionfs ptp rw
+102 26 254:45 / /data rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+106 102 254:45 /data /data/user/0 rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+108 26 0:37 / /data_mirror rw,nosuid,nodev,noexec,relatime shared:34 - tmpfs tmpfs rw,seclabel,size=3968024k,nr_inodes=992006,mode=700,gid=1000
+111 108 254:45 /user /data_mirror/data_ce/null rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+112 111 254:45 /data /data_mirror/data_ce/null/0 rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+114 108 254:45 /user_de /data_mirror/data_de/null rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+116 108 254:45 /misc/profiles/cur /data_mirror/cur_profiles rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+118 108 254:45 /misc/profiles/ref /data_mirror/ref_profiles rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+3361 20 0:118 / /mnt/user/0/emulated rw,nosuid,nodev,noexec,noatime shared:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+3477 93 0:118 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+3447 31 0:118 / /mnt/installer/0/emulated rw,nosuid,nodev,noexec,noatime shared:37 master:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+3417 32 0:118 / /mnt/androidwritable/0/emulated rw,nosuid,nodev,noexec,noatime shared:36 master:35 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+3478 20 254:45 /media /mnt/pass_through/0/emulated rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5085 3361 254:45 /media/0/Android/data /mnt/user/0/emulated/0/Android/data rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5133 3417 254:45 /media/0/Android/data /mnt/androidwritable/0/emulated/0/Android/data rw,nosuid,nodev,noatime shared:39 master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5089 3447 254:45 /media/0/Android/data /mnt/installer/0/emulated/0/Android/data rw,nosuid,nodev,noatime shared:38 master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5088 3477 254:45 /media/0/Android/data /storage/emulated/0/Android/data rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5253 3361 254:45 /media/0/Android/obb /mnt/user/0/emulated/0/Android/obb rw,nosuid,nodev,noatime shared:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5301 3417 254:45 /media/0/Android/obb /mnt/androidwritable/0/emulated/0/Android/obb rw,nosuid,nodev,noatime shared:41 master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5257 3447 254:45 /media/0/Android/obb /mnt/installer/0/emulated/0/Android/obb rw,nosuid,nodev,noatime shared:40 master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal
+5256 3477 254:45 /media/0/Android/obb /storage/emulated/0/Android/obb rw,nosuid,nodev,noatime master:33 - f2fs /dev/block/dm-45 rw,lazytime,seclabel,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,memory=normal

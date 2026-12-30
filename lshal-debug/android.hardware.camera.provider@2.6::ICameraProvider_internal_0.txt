@@ -1,0 +1,864 @@
+## Reporting + (12-30 09:53:19.619)
+## Camera Hal Service (camerahalserver pid:1274 64BIT) user-build ## fd:7 options(#0) =
+  ICameraProviderCallback 0xb400007171121c90 {.pid = 1151, .ptr = 0, .arch = IS_64BIT}
+## Camera device manager (since 11-22 14:19:06.283) ##
+  Physical Devices: # 4
+    [00] -> orientation(wanted/setup)=( 90/90 ) BACK  hasFlashUnit:1 SENSOR_DRVNAME_S5KGW3SPOK_MIPI_RAW [PhysEnumDevice:0xb400007111131470]
+    [01] -> orientation(wanted/setup)=(270/270) FRONT hasFlashUnit:0 SENSOR_DRVNAME_HI1634Q_MIPI_RAW [PhysEnumDevice:0xb400007111131890]
+    [02] -> orientation(wanted/setup)=(270/90 ) BACK  hasFlashUnit:0 SENSOR_DRVNAME_GC02M2_MIPI_RAW [PhysEnumDevice:0xb400007111130750]
+    [03] -> orientation(wanted/setup)=(270/90 ) BACK  hasFlashUnit:1 SENSOR_DRVNAME_IMX350_MIPI_RAW [PhysEnumDevice:0xb400007111130930]
+  Virtual Devices: # 4
+    [device@3.6/internal/0] -> 00 torchModeStatus:AVAILABLE_OFF hasFlashUnit:1 [VirtEnumDevice:0xb4000070f114ab50 IVirtualDevice:0xb40000714111e690]
+    [device@3.6/internal/1] -> 01 torchModeStatus:NOT_AVAILABLE hasFlashUnit:0 [VirtEnumDevice:0xb4000070f1160150 IVirtualDevice:0xb40000714111f3a0]
+    [device@3.6/internal/2] -> 02 torchModeStatus:NOT_AVAILABLE hasFlashUnit:0 [VirtEnumDevice:0xb4000070f1168a10 IVirtualDevice:0xb40000714111e480]
+    [device@3.6/internal/3] -> 03 torchModeStatus:AVAILABLE_OFF hasFlashUnit:1 [VirtEnumDevice:0xb4000070f1170690 IVirtualDevice:0xb40000714111ee20]
+  Open Devices: # 0 (multi-opened maximum: # 1)
+
+################################################################################
+## 11-22 14:19:09.081 (1)
+## ICameraDevice
+## Camera device [0]
+## Camera device [device@3.6/internal/0]
+
+== state transition (most recent at bottom): Camera device ==
+  12-29 11:36:17.950 : -> flush +
+  12-29 11:36:17.986 : -> flush - OK
+  12-29 11:36:17.987 : -> close +
+  12-29 11:36:18.072 : -> close - OK
+  12-29 15:10:40.078 : -> open +
+  12-29 15:10:40.195 : -> open - OK
+  12-29 15:10:40.257 : -> constructDefaultRequestSettings (type:0x1) +
+  12-29 15:10:40.258 : -> constructDefaultRequestSettings (type:0x1) -
+  12-29 15:10:40.280 : -> configure (operationMode:0) +
+  12-29 15:10:41.562 : -> configure (operationMode:0) - OK
+  12-29 15:10:41.870 : -> 1st request - OK
+  12-29 15:10:49.625 : -> flush +
+  12-29 15:10:49.661 : -> flush - OK
+  12-29 15:10:49.669 : -> configure (operationMode:0) +
+  12-29 15:10:49.719 : -> configure (operationMode:0) - OK
+  12-29 15:10:50.677 : -> flush +
+  12-29 15:10:50.723 : -> flush - OK
+  12-29 15:10:50.724 : -> close +
+  12-29 15:10:50.785 : -> close - OK
+  12-29 15:10:52.606 : -> open +
+  12-29 15:10:52.608 : -> open - OK
+  12-29 15:10:53.632 : -> flush +
+  12-29 15:10:53.770 : -> flush - OK
+  12-29 15:10:53.770 : -> close +
+  12-29 15:10:53.813 : -> close - OK
+
+== error state (most recent at bottom): App Stream Manager ==
+  [no events yet]
+
+== warning state (most recent at bottom): App Stream Manager ==
+  11-22 16:32:52.274 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|1 partial:0) : 105 
+  11-22 16:32:52.322 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|1 partial:0) : 105 
+  11-22 16:32:52.354 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|1 partial:0) : 105 106 
+  11-22 16:32:52.392 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|1 partial:0) : 105 106 
+  11-22 16:32:52.417 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|1 partial:0) : 105 106 107 
+  11-22 16:32:52.443 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|2 partial:0) : 105 106 107 
+  11-22 16:32:52.462 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|2 partial:0) : 105 106 107 
+  11-22 16:32:52.481 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:104 (0|2 partial:0) : 105 106 107 108 
+  11-22 16:33:01.219 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|1 partial:0) : 217 
+  11-22 16:33:01.270 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|1 partial:0) : 217 
+  11-22 16:33:01.302 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|1 partial:0) : 217 218 
+  11-22 16:33:01.305 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|2 partial:0) : 217 218 
+  11-22 16:33:01.360 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|2 partial:0) : 217 218 
+  11-22 16:33:01.382 : W [0-FrameHandler::updateCallback] Final meta blocked by requestNo:216 (0|2 partial:0) : 217 218 219 
+  11-22 16:33:10.228 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:329 streamId:0x100000024 App:Meta:DynamicP1_main1
+  ...
+  ...
+  12-29 15:10:49.648 : W [0-FrameHandler::updateCallback] requestNo 80 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 15:10:49.648 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:81 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-29 15:10:49.650 : W [0-ResultHandler::enqueResult] requestNo:82 existed in mResultQueue[1] - hasLastPartial:0->0
+  12-29 15:10:49.650 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:81 streamId:0x100000027 App:Meta:DynamicP2
+  12-29 15:10:49.650 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:81 streamId:0 s0:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-29 15:10:49.650 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:82 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-29 15:10:49.650 : W [0-FrameHandler::updateCallback] requestNo:81 Request Error
+  12-29 15:10:49.650 : W [0-FrameHandler::updateCallback] requestNo 81 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 15:10:49.651 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:82 streamId:0x100000027 App:Meta:DynamicP2
+  12-29 15:10:49.651 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:82 streamId:0 s0:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-29 15:10:49.651 : W [0-FrameHandler::updateCallback] requestNo:82 Request Error
+  12-29 15:10:49.651 : W [0-FrameHandler::updateCallback] requestNo 82 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 15:10:49.651 : W [0-ResultHandler::enqueResult] requestNo:83 existed in mResultQueue[0] - hasLastPartial:0->0
+  12-29 15:10:49.651 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:83 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-29 15:10:49.651 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:83 streamId:0x100000027 App:Meta:DynamicP2
+  12-29 15:10:49.651 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:83 streamId:0 s0:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-29 15:10:49.651 : W [0-FrameHandler::updateCallback] requestNo:83 Request Error
+  12-29 15:10:49.651 : W [0-FrameHandler::updateCallback] requestNo 83 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 15:10:49.653 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:84 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-29 15:10:49.654 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:84 streamId:0x100000027 App:Meta:DynamicP2
+  12-29 15:10:49.654 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:84 streamId:0 s0:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-29 15:10:49.654 : W [0-FrameHandler::updateCallback] requestNo:84 Request Error
+  12-29 15:10:49.654 : W [0-FrameHandler::updateCallback] requestNo 84 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 15:10:50.783 : W [0:DeviceSessionPolicy::destroy] not implement yet.
+  12-29 15:10:53.811 : W [0:DeviceSessionPolicy::destroy] not implement yet.
+
+== debug state (most recent at bottom): App Stream Manager ==
+  12-29 15:10:50.783 : [destroy] 0:AppMgr-MsgCbHelper->join +
+  12-29 15:10:50.783 : D [0:AppMgr-MsgCbHelper::requestExit] + 0:AppMgr-MsgCbHelper
+  12-29 15:10:50.783 : D [0:AppMgr-MsgCbHelper::requestExit] - 0:AppMgr-MsgCbHelper
+  12-29 15:10:50.783 : D [0:AppMgr-MsgCbHelper::threadLoop] Queue1 is empty
+  12-29 15:10:50.783 : [destroy] 0:AppMgr-MsgCbHelper->join -
+  12-29 15:10:52.606 : I [0-CallbackHandler::CallbackHandler] enableMetaMerge 1, bEnableDejitter 1
+  12-29 15:10:52.606 : I [0-FrameHandler::FrameHandler] IsDejitterEnabled = 1, EnableMetaPending = 1, EnableMetaHitched = 1
+  12-29 15:10:52.606 : D [0-FrameHandler::FrameHandler] mImageConfigMap.size()=0
+  12-29 15:10:52.606 : D [0-FrameHandler::FrameHandler] [FrameHandler] mImageConfigMap:0xb400007191155b30
+  12-29 15:10:52.606 : D [0-AppRequestUtil::AppRequestUtil] mImageConfigMap.size()=0, mMetaConfigMap.size()=0
+  12-29 15:10:53.811 : D [0:DeviceSessionPolicy::~DeviceSessionPolicy] destructor of devicesessionpolicy
+  12-29 15:10:53.811 : [destroy] join +
+  12-29 15:10:53.811 : D [0-ResultHandler::requestExit] + 0-ResultHandler
+  12-29 15:10:53.811 : D [0-ResultHandler::requestExit] - 0-ResultHandler
+  12-29 15:10:53.811 : [destroy] join -
+  12-29 15:10:53.811 : [destroy] 0:AppMgr-ResCbHelper->join +
+  12-29 15:10:53.811 : D [0:AppMgr-ResCbHelper::requestExit] + 0:AppMgr-ResCbHelper
+  12-29 15:10:53.811 : D [0:AppMgr-ResCbHelper::requestExit] - 0:AppMgr-ResCbHelper
+  12-29 15:10:53.811 : D [0:AppMgr-ResCbHelper::threadLoop] Queue1 is empty
+  12-29 15:10:53.811 : [destroy] 0:AppMgr-ResCbHelper->join -
+  12-29 15:10:53.811 : [destroy] 0:AppMgr-MsgCbHelper->join +
+  12-29 15:10:53.811 : D [0:AppMgr-MsgCbHelper::requestExit] + 0:AppMgr-MsgCbHelper
+  12-29 15:10:53.811 : D [0:AppMgr-MsgCbHelper::requestExit] - 0:AppMgr-MsgCbHelper
+  12-29 15:10:53.811 : D [0:AppMgr-MsgCbHelper::threadLoop] Queue1 is empty
+  12-29 15:10:53.811 : [destroy] 0:AppMgr-MsgCbHelper->join -
+
+################################################################################
+## 11-22 14:19:09.622 (1)
+## ICameraDevice
+## Camera device [1]
+## Camera device [device@3.6/internal/1]
+
+== state transition (most recent at bottom): Camera device ==
+  12-29 18:43:09.303 : -> flush - OK
+  12-29 18:43:09.304 : -> close +
+  12-29 18:43:09.382 : -> close - OK
+  12-29 21:24:01.672 : -> open +
+  12-29 21:24:01.676 : -> open - OK
+  12-29 21:24:01.728 : -> configure (operationMode:0) +
+  12-29 21:24:02.106 : -> configure (operationMode:0) - OK
+  12-29 21:24:02.125 : -> constructDefaultRequestSettings (type:0x1) +
+  12-29 21:24:02.125 : -> constructDefaultRequestSettings (type:0x1) -
+  12-29 21:24:02.289 : -> 1st request - OK
+  12-29 21:24:02.549 : -> flush +
+  12-29 21:24:02.572 : -> flush - OK
+  12-29 21:24:02.573 : -> close +
+  12-29 21:24:02.639 : -> close - OK
+  12-30 09:36:47.521 : -> open +
+  12-30 09:36:47.561 : -> open - OK
+  12-30 09:36:47.594 : -> configure (operationMode:0) +
+  12-30 09:36:48.102 : -> configure (operationMode:0) - OK
+  12-30 09:36:48.109 : -> constructDefaultRequestSettings (type:0x1) +
+  12-30 09:36:48.109 : -> constructDefaultRequestSettings (type:0x1) -
+  12-30 09:36:48.331 : -> 1st request - OK
+  12-30 09:36:53.167 : -> flush +
+  12-30 09:36:53.197 : -> flush - OK
+  12-30 09:36:53.448 : -> close +
+  12-30 09:36:53.520 : -> close - OK
+
+== error state (most recent at bottom): App Stream Manager ==
+  [no events yet]
+
+== warning state (most recent at bottom): App Stream Manager ==
+  11-22 14:19:34.619 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:87 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-22 14:19:34.619 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:87 streamId:0x100000027 App:Meta:DynamicP2
+  11-22 14:19:34.619 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:87 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  11-22 14:19:34.619 : W [1-FrameHandler::updateCallback] requestNo:87 Request Error
+  11-22 14:19:34.628 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:84 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-22 14:19:34.628 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:84 streamId:0x100000027 App:Meta:DynamicP2
+  11-22 14:19:34.628 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:84 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  11-22 14:19:34.628 : W [1-FrameHandler::updateCallback] requestNo:84 Request Error
+  11-22 14:19:34.629 : W [1-FrameHandler::updateCallback] requestNo 84 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-22 14:19:34.629 : W [1-ResultHandler::enqueResult] requestNo:85 existed in mResultQueue[0] - hasLastPartial:0->0
+  11-22 14:19:34.629 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:85 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-22 14:19:34.629 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:85 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  11-22 14:19:34.629 : W [1-FrameHandler::updateCallback] requestNo:85 Request Error
+  11-22 14:19:34.629 : W [1-FrameHandler::updateCallback] requestNo 85 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-22 14:19:34.629 : W [1-FrameHandler::updateResult] requestNo:85 is not in FrameQueue; FrameQueue: 86; ResultQueue: 85 86
+  ...
+  ...
+  12-29 21:24:02.568 : W [1-FrameHandler::updateCallback] requestNo 3 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 21:24:02.568 : W [1-FrameHandler::updateCallback] requestNo 4 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-29 21:24:02.638 : W [1:DeviceSessionPolicy::destroy] not implement yet.
+  12-30 09:36:53.183 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:48 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-30 09:36:53.184 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:48 streamId:0x100000027 App:Meta:DynamicP2
+  12-30 09:36:53.184 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:48 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  12-30 09:36:53.184 : W [1-FrameHandler::updateCallback] requestNo:48 Request Error
+  12-30 09:36:53.184 : W [1-FrameHandler::updateCallback] requestNo 48 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-30 09:36:53.185 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:49 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-30 09:36:53.186 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:49 streamId:0x100000027 App:Meta:DynamicP2
+  12-30 09:36:53.186 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:49 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  12-30 09:36:53.186 : W [1-FrameHandler::updateCallback] requestNo:49 Request Error
+  12-30 09:36:53.186 : W [1-FrameHandler::updateCallback] requestNo 49 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-30 09:36:53.194 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:50 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-30 09:36:53.195 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:50 streamId:0x100000027 App:Meta:DynamicP2
+  12-30 09:36:53.195 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:50 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  12-30 09:36:53.195 : W [1-FrameHandler::updateCallback] requestNo:50 Request Error
+  12-30 09:36:53.195 : W [1-FrameHandler::updateCallback] requestNo 50 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-30 09:36:53.195 : W [1-ResultHandler::enqueResult] requestNo:51 existed in mResultQueue[0] - hasLastPartial:0->0
+  12-30 09:36:53.195 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:51 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-30 09:36:53.196 : W [1-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:51 streamId:0x100000027 App:Meta:DynamicP2
+  12-30 09:36:53.196 : W [1-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:51 streamId:0 s0:d1:App:YCrCb_420_SP:0|SW_READ_OFTEN state:IN-FLIGHT->ERROR
+  12-30 09:36:53.196 : W [1-FrameHandler::updateCallback] requestNo:51 Request Error
+  12-30 09:36:53.196 : W [1-FrameHandler::updateCallback] requestNo 51 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-30 09:36:53.517 : W [1:DeviceSessionPolicy::destroy] not implement yet.
+
+== debug state (most recent at bottom): App Stream Manager ==
+  12-30 09:36:53.186 : D [1-FrameHandler::updateResult] requestNo 49, real time:0, last partial:1
+  12-30 09:36:53.186 : V [1-FrameHandler::updateCallback] stop updating frame => requestNo: this(50) > latest(49) 
+  12-30 09:36:53.194 : D [1-FrameHandler::prepareCallbackIfPossible] requestNo:50 Result Error Pending
+  12-30 09:36:53.194 : V [1-FrameHandler::updateCallback] stop updating frame => requestNo: this(51) > latest(50) 
+  12-30 09:36:53.195 : D [1-FrameHandler::updateStreamBuffer] Mark buffer_error. requestNo 50, streamId 0
+  12-30 09:36:53.195 : D [1-FrameHandler::updateResult] requestNo 50, real time:0, last partial:1
+  12-30 09:36:53.195 : V [1-FrameHandler::updateCallback] stop updating frame => requestNo: this(51) > latest(50) 
+  12-30 09:36:53.195 : D [1-FrameHandler::prepareCallbackIfPossible] requestNo:51 Result Error Pending
+  12-30 09:36:53.195 : D [1-FrameHandler::updateStreamBuffer] Mark buffer_error. requestNo 51, streamId 0
+  12-30 09:36:53.196 : D [1-FrameHandler::updateResult] requestNo 51, real time:0, last partial:1
+  12-30 09:36:53.517 : D [1:DeviceSessionPolicy::~DeviceSessionPolicy] destructor of devicesessionpolicy
+  12-30 09:36:53.518 : [destroy] join +
+  12-30 09:36:53.518 : D [1-ResultHandler::requestExit] + 1-ResultHandler
+  12-30 09:36:53.518 : D [1-ResultHandler::requestExit] - 1-ResultHandler
+  12-30 09:36:53.518 : [destroy] join -
+  12-30 09:36:53.518 : [destroy] 1:AppMgr-ResCbHelper->join +
+  12-30 09:36:53.518 : D [1:AppMgr-ResCbHelper::requestExit] + 1:AppMgr-ResCbHelper
+  12-30 09:36:53.518 : D [1:AppMgr-ResCbHelper::requestExit] - 1:AppMgr-ResCbHelper
+  12-30 09:36:53.518 : D [1:AppMgr-ResCbHelper::threadLoop] Queue1 is empty
+  12-30 09:36:53.518 : [destroy] 1:AppMgr-ResCbHelper->join -
+  12-30 09:36:53.518 : [destroy] 1:AppMgr-MsgCbHelper->join +
+  12-30 09:36:53.518 : D [1:AppMgr-MsgCbHelper::requestExit] + 1:AppMgr-MsgCbHelper
+  12-30 09:36:53.518 : D [1:AppMgr-MsgCbHelper::requestExit] - 1:AppMgr-MsgCbHelper
+  12-30 09:36:53.518 : D [1:AppMgr-MsgCbHelper::threadLoop] Queue1 is empty
+  12-30 09:36:53.518 : [destroy] 1:AppMgr-MsgCbHelper->join -
+
+################################################################################
+## 11-22 14:19:09.624 (1)
+## ICameraDevice
+## Camera device [2]
+## Camera device [device@3.6/internal/2]
+
+== state transition (most recent at bottom): Camera device ==
+  12-22 17:58:41.861 : -> open - OK
+  12-22 17:58:41.993 : -> constructDefaultRequestSettings (type:0x1) +
+  12-22 17:58:41.993 : -> constructDefaultRequestSettings (type:0x1) -
+  12-22 17:58:42.026 : -> configure (operationMode:0) +
+  12-22 17:58:42.086 : -> configure (operationMode:0) - OK
+  12-22 17:58:42.108 : -> 1st request - OK
+  12-22 17:58:43.011 : -> flush +
+  12-22 17:58:43.049 : -> flush - OK
+  12-22 17:58:43.058 : -> flush +
+  12-22 17:58:43.059 : -> flush - OK
+  12-22 17:58:43.059 : -> close +
+  12-22 17:58:43.137 : -> close - OK
+  12-27 18:14:10.557 : -> open +
+  12-27 18:14:10.564 : -> open - OK
+  12-27 18:14:10.628 : -> constructDefaultRequestSettings (type:0x1) +
+  12-27 18:14:10.628 : -> constructDefaultRequestSettings (type:0x1) -
+  12-27 18:14:10.637 : -> configure (operationMode:0) +
+  12-27 18:14:10.702 : -> configure (operationMode:0) - OK
+  12-27 18:14:10.715 : -> 1st request - OK
+  12-27 18:14:13.887 : -> flush +
+  12-27 18:14:13.902 : -> flush - OK
+  12-27 18:14:13.908 : -> flush +
+  12-27 18:14:13.909 : -> flush - OK
+  12-27 18:14:13.911 : -> close +
+  12-27 18:14:13.995 : -> close - OK
+
+== error state (most recent at bottom): App Stream Manager ==
+  [no events yet]
+
+== warning state (most recent at bottom): App Stream Manager ==
+  11-23 12:30:04.817 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:3535 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-23 12:30:04.818 : W [2-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:3535 streamId:0 s0:d2:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-23 12:30:04.818 : W [2-FrameHandler::updateCallback] requestNo:3535 Request Error
+  11-23 12:30:04.818 : W [2-FrameHandler::updateCallback] requestNo 3535 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-23 12:30:04.818 : W [2-FrameHandler::updateResult] requestNo:3535 is not in FrameQueue; FrameQueue: 3534 3536 3537 3538; ResultQueue: 3535
+  11-23 12:30:04.820 : W [2-ResultHandler::enqueResult] requestNo:3536 existed in mResultQueue[1] - hasLastPartial:0->0
+  11-23 12:30:04.823 : W [2-ResultHandler::enqueResult] requestNo:3536 existed in mResultQueue[1] - hasLastPartial:0->0
+  11-23 12:30:04.823 : W [2-ResultHandler::enqueResult] requestNo:3536 existed in mResultQueue[1] - hasLastPartial:0->1
+  11-23 12:30:04.823 : W [2-ResultHandler::enqueResult] requestNo:3537 existed in mResultQueue[2] - hasLastPartial:0->0
+  11-23 12:30:04.824 : W [2-ResultHandler::enqueResult] requestNo:3537 existed in mResultQueue[2] - hasLastPartial:0->0
+  11-23 12:30:04.824 : W [2-ResultHandler::enqueResult] requestNo:3537 existed in mResultQueue[2] - hasLastPartial:0->1
+  11-23 12:30:04.824 : W [2-FrameHandler::updateResult] requestNo:3535 is not in FrameQueue; FrameQueue: 3534 3536 3537 3538; ResultQueue: 3535 3536 3537
+  11-23 12:30:04.824 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:3536 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-23 12:30:04.824 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:3536 streamId:0x100000027 App:Meta:DynamicP2
+  11-23 12:30:04.824 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:3536 streamId:0x100000029 App:Meta:FD
+  ...
+  ...
+  12-27 18:14:13.894 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:71 streamId:0x100000027 App:Meta:DynamicP2
+  12-27 18:14:13.894 : W [2-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:71 streamId:0 s0:d2:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-27 18:14:13.894 : W [2-FrameHandler::updateCallback] requestNo:71 Request Error
+  12-27 18:14:13.894 : W [2-FrameHandler::updateCallback] requestNo 71 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-27 18:14:13.894 : W [2-FrameHandler::updateResult] requestNo:71 is not in FrameQueue; FrameQueue: 69 72 73 74; ResultQueue: 71
+  12-27 18:14:13.895 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:72 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-27 18:14:13.895 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:72 streamId:0x100000027 App:Meta:DynamicP2
+  12-27 18:14:13.895 : W [2-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:72 streamId:0 s0:d2:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-27 18:14:13.895 : W [2-FrameHandler::updateCallback] requestNo:72 Request Error
+  12-27 18:14:13.896 : W [2-FrameHandler::updateCallback] requestNo 72 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-27 18:14:13.896 : W [2-FrameHandler::updateResult] requestNo:72 is not in FrameQueue; FrameQueue: 69 73 74; ResultQueue: 72
+  12-27 18:14:13.896 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:73 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-27 18:14:13.897 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:73 streamId:0x100000027 App:Meta:DynamicP2
+  12-27 18:14:13.897 : W [2-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:73 streamId:0 s0:d2:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-27 18:14:13.897 : W [2-FrameHandler::updateCallback] requestNo:73 Request Error
+  12-27 18:14:13.897 : W [2-FrameHandler::updateCallback] requestNo 73 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-27 18:14:13.897 : W [2-FrameHandler::updateResult] requestNo:73 is not in FrameQueue; FrameQueue: 69 74; ResultQueue: 73
+  12-27 18:14:13.900 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:74 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-27 18:14:13.901 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:74 streamId:0x100000027 App:Meta:DynamicP2
+  12-27 18:14:13.901 : W [2-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:74 streamId:0 s0:d2:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-27 18:14:13.901 : W [2-FrameHandler::updateCallback] requestNo:74 Request Error
+  12-27 18:14:13.901 : W [2-FrameHandler::updateCallback] requestNo 74 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-27 18:14:13.901 : W [2-FrameHandler::updateResult] requestNo:74 is not in FrameQueue; FrameQueue: 69; ResultQueue: 74
+  12-27 18:14:13.901 : W [2-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:69 streamId:0x100000029 App:Meta:FD
+  12-27 18:14:13.992 : W [2:DeviceSessionPolicy::destroy] not implement yet.
+
+== debug state (most recent at bottom): App Stream Manager ==
+  12-27 18:14:13.896 : V [2-FrameHandler::updateCallback] stop updating frame => requestNo: this(74) > latest(73) 
+  12-27 18:14:13.897 : D [2-FrameHandler::updateStreamBuffer] Mark buffer_error. requestNo 73, streamId 0
+  12-27 18:14:13.897 : V [2-FrameHandler::updateCallback] stop updating frame => requestNo: this(74) > latest(73) 
+  12-27 18:14:13.897 : V [2-FrameHandler::updateCallback] stop updating frame => requestNo: this(74) > latest(73) 
+  12-27 18:14:13.900 : D [2-FrameHandler::prepareCallbackIfPossible] requestNo:74 Result Error Pending
+  12-27 18:14:13.900 : D [2-FrameHandler::updateStreamBuffer] Mark buffer_error. requestNo 74, streamId 0
+  12-27 18:14:13.901 : D [2-FrameHandler::updateResult] requestNo 69, real time:0, last partial:1
+  12-27 18:14:13.901 : I [2-FrameHandler::updateCallback] requestNo (69) need ignore callback
+  12-27 18:14:13.902 : I [2-CallbackHandler::convertCallbackParcelToHidl] Ignore Metadata callback because error already occured, requestNo(69)/partialResult(1)
+  12-27 18:14:13.902 : I [2-CallbackHandler::convertCallbackParcelToHidl] Ignore Metadata callback because error already occured, requestNo(69)/partialResult(2)
+  12-27 18:14:13.992 : D [2:DeviceSessionPolicy::~DeviceSessionPolicy] destructor of devicesessionpolicy
+  12-27 18:14:13.992 : [destroy] join +
+  12-27 18:14:13.992 : D [2-ResultHandler::requestExit] + 2-ResultHandler
+  12-27 18:14:13.992 : D [2-ResultHandler::requestExit] - 2-ResultHandler
+  12-27 18:14:13.992 : [destroy] join -
+  12-27 18:14:13.992 : [destroy] 2:AppMgr-ResCbHelper->join +
+  12-27 18:14:13.992 : D [2:AppMgr-ResCbHelper::requestExit] + 2:AppMgr-ResCbHelper
+  12-27 18:14:13.992 : D [2:AppMgr-ResCbHelper::requestExit] - 2:AppMgr-ResCbHelper
+  12-27 18:14:13.993 : D [2:AppMgr-ResCbHelper::threadLoop] Queue1 is empty
+  12-27 18:14:13.993 : [destroy] 2:AppMgr-ResCbHelper->join -
+  12-27 18:14:13.993 : [destroy] 2:AppMgr-MsgCbHelper->join +
+  12-27 18:14:13.993 : D [2:AppMgr-MsgCbHelper::requestExit] + 2:AppMgr-MsgCbHelper
+  12-27 18:14:13.993 : D [2:AppMgr-MsgCbHelper::requestExit] - 2:AppMgr-MsgCbHelper
+  12-27 18:14:13.993 : D [2:AppMgr-MsgCbHelper::threadLoop] Queue1 is empty
+  12-27 18:14:13.993 : [destroy] 2:AppMgr-MsgCbHelper->join -
+
+################################################################################
+## 11-22 14:19:09.626 (1)
+## ICameraDevice
+## Camera device [3]
+## Camera device [device@3.6/internal/3]
+
+== state transition (most recent at bottom): Camera device ==
+  12-22 17:50:36.844 : -> constructDefaultRequestSettings (type:0x1) +
+  12-22 17:50:36.844 : -> constructDefaultRequestSettings (type:0x1) -
+  12-22 17:50:36.854 : -> configure (operationMode:0) +
+  12-22 17:50:36.997 : -> configure (operationMode:0) - OK
+  12-22 17:50:37.010 : -> 1st request - OK
+  12-22 17:50:39.631 : -> flush +
+  12-22 17:50:39.658 : -> flush - OK
+  12-22 17:50:39.658 : -> 1st request - OK
+  12-22 17:50:39.671 : -> flush +
+  12-22 17:50:39.672 : -> flush - OK
+  12-22 17:50:39.673 : -> close +
+  12-22 17:50:39.755 : -> close - OK
+  12-22 17:50:42.519 : -> open +
+  12-22 17:50:42.520 : -> open - OK
+  12-22 17:50:42.588 : -> constructDefaultRequestSettings (type:0x1) +
+  12-22 17:50:42.588 : -> constructDefaultRequestSettings (type:0x1) -
+  12-22 17:50:42.597 : -> configure (operationMode:0) +
+  12-22 17:50:42.734 : -> configure (operationMode:0) - OK
+  12-22 17:50:42.746 : -> 1st request - OK
+  12-22 17:50:43.403 : -> flush +
+  12-22 17:50:43.427 : -> flush - OK
+  12-22 17:50:43.440 : -> flush +
+  12-22 17:50:43.441 : -> flush - OK
+  12-22 17:50:43.443 : -> close +
+  12-22 17:50:43.529 : -> close - OK
+
+== error state (most recent at bottom): App Stream Manager ==
+  [no events yet]
+
+== warning state (most recent at bottom): App Stream Manager ==
+  11-23 12:24:28.773 : W [3-ResultHandler::enqueResult] requestNo:19 existed in mResultQueue[0] - hasLastPartial:0->1
+  11-23 12:24:28.773 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:19 streamId:0x100000029 App:Meta:FD
+  11-23 12:24:28.776 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:21 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-23 12:24:28.777 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:21 streamId:0x100000027 App:Meta:DynamicP2
+  11-23 12:24:28.777 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:21 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-23 12:24:28.777 : W [3-FrameHandler::updateCallback] requestNo:21 Request Error
+  11-23 12:24:28.777 : W [3-FrameHandler::updateCallback] requestNo 21 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-23 12:24:28.777 : W [3-FrameHandler::updateResult] requestNo:21 is not in FrameQueue; FrameQueue: 20 22 23 24 25; ResultQueue: 21
+  11-23 12:24:28.778 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:22 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-23 12:24:28.778 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:22 streamId:0x100000027 App:Meta:DynamicP2
+  11-23 12:24:28.778 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:22 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-23 12:24:28.778 : W [3-FrameHandler::updateCallback] requestNo:22 Request Error
+  11-23 12:24:28.779 : W [3-FrameHandler::updateCallback] requestNo 22 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-23 12:24:28.779 : W [3-FrameHandler::updateResult] requestNo:22 is not in FrameQueue; FrameQueue: 20 23 24 25; ResultQueue: 22
+  11-23 12:24:28.779 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:23 streamId:0x100000024 App:Meta:DynamicP1_main1
+  ...
+  ...
+  12-22 17:50:43.410 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:16 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-22 17:50:43.411 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:16 streamId:0x100000027 App:Meta:DynamicP2
+  12-22 17:50:43.411 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:16 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-22 17:50:43.411 : W [3-FrameHandler::updateCallback] requestNo:16 Request Error
+  12-22 17:50:43.411 : W [3-FrameHandler::updateCallback] requestNo 16 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-22 17:50:43.411 : W [3-FrameHandler::updateResult] requestNo:16 is not in FrameQueue; FrameQueue: 13 14 17 18 19; ResultQueue: 16
+  12-22 17:50:43.412 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:17 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-22 17:50:43.413 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:17 streamId:0x100000027 App:Meta:DynamicP2
+  12-22 17:50:43.413 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:17 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-22 17:50:43.413 : W [3-FrameHandler::updateCallback] requestNo:17 Request Error
+  12-22 17:50:43.413 : W [3-FrameHandler::updateCallback] requestNo 17 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-22 17:50:43.413 : W [3-FrameHandler::updateResult] requestNo:17 is not in FrameQueue; FrameQueue: 13 14 18 19; ResultQueue: 14 17
+  12-22 17:50:43.414 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:18 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-22 17:50:43.414 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:18 streamId:0x100000027 App:Meta:DynamicP2
+  12-22 17:50:43.414 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:18 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-22 17:50:43.414 : W [3-FrameHandler::updateCallback] requestNo:18 Request Error
+  12-22 17:50:43.415 : W [3-FrameHandler::updateCallback] requestNo 18 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-22 17:50:43.415 : W [3-FrameHandler::updateResult] requestNo:18 is not in FrameQueue; FrameQueue: 13 14 19; ResultQueue: 18
+  12-22 17:50:43.425 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:19 streamId:0x100000024 App:Meta:DynamicP1_main1
+  12-22 17:50:43.425 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:14 streamId:0x100000029 App:Meta:FD
+  12-22 17:50:43.426 : W [3-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:19 streamId:0x100000027 App:Meta:DynamicP2
+  12-22 17:50:43.426 : W [3-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:19 streamId:0 s0:d3:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  12-22 17:50:43.426 : W [3-FrameHandler::updateCallback] requestNo:19 Request Error
+  12-22 17:50:43.426 : W [3-FrameHandler::updateCallback] requestNo 19 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  12-22 17:50:43.525 : W [3:DeviceSessionPolicy::destroy] not implement yet.
+
+== debug state (most recent at bottom): App Stream Manager ==
+  12-22 17:50:43.418 : D [3-FrameHandler::updateResult] requestNo 13, real time:0, last partial:1
+  12-22 17:50:43.418 : V [3-FrameHandler::updateCallback] stop updating frame => requestNo: this(19) > latest(18) 
+  12-22 17:50:43.425 : D [3-FrameHandler::prepareCallbackIfPossible] requestNo:19 Result Error Pending
+  12-22 17:50:43.425 : D [3-FrameHandler::updateResult] requestNo 14, real time:0, last partial:1
+  12-22 17:50:43.425 : I [3-FrameHandler::updateCallback] requestNo (14) need ignore callback
+  12-22 17:50:43.425 : D [3-FrameHandler::prepareCallbackIfPossible] requestNo:19 Result Error Pending
+  12-22 17:50:43.426 : I [3-CallbackHandler::convertCallbackParcelToHidl] Ignore Metadata callback because error already occured, requestNo(14)/partialResult(1)
+  12-22 17:50:43.426 : I [3-CallbackHandler::convertCallbackParcelToHidl] Ignore Metadata callback because error already occured, requestNo(14)/partialResult(2)
+  12-22 17:50:43.426 : D [3-FrameHandler::updateStreamBuffer] Mark buffer_error. requestNo 19, streamId 0
+  12-22 17:50:43.426 : D [3-FrameHandler::updateResult] Empty FrameQueue:0xb400007191131eb0 0xb400007191131e10
+  12-22 17:50:43.525 : D [3:DeviceSessionPolicy::~DeviceSessionPolicy] destructor of devicesessionpolicy
+  12-22 17:50:43.525 : [destroy] join +
+  12-22 17:50:43.525 : D [3-ResultHandler::requestExit] + 3-ResultHandler
+  12-22 17:50:43.525 : D [3-ResultHandler::requestExit] - 3-ResultHandler
+  12-22 17:50:43.525 : [destroy] join -
+  12-22 17:50:43.525 : [destroy] 3:AppMgr-ResCbHelper->join +
+  12-22 17:50:43.525 : D [3:AppMgr-ResCbHelper::requestExit] + 3:AppMgr-ResCbHelper
+  12-22 17:50:43.525 : D [3:AppMgr-ResCbHelper::requestExit] - 3:AppMgr-ResCbHelper
+  12-22 17:50:43.525 : D [3:AppMgr-ResCbHelper::threadLoop] Queue1 is empty
+  12-22 17:50:43.525 : [destroy] 3:AppMgr-ResCbHelper->join -
+  12-22 17:50:43.525 : [destroy] 3:AppMgr-MsgCbHelper->join +
+  12-22 17:50:43.525 : D [3:AppMgr-MsgCbHelper::requestExit] + 3:AppMgr-MsgCbHelper
+  12-22 17:50:43.525 : D [3:AppMgr-MsgCbHelper::requestExit] - 3:AppMgr-MsgCbHelper
+  12-22 17:50:43.525 : D [3:AppMgr-MsgCbHelper::threadLoop] Queue1 is empty
+  12-22 17:50:43.525 : [destroy] 3:AppMgr-MsgCbHelper->join -
+
+################################################################################
+## 11-22 14:19:29.111 (1)
+## NSCam::v3::pipeline::model::IPipelineModelManager
+## IPipelineModelManager: has # 4 IPipelineModel
+
+## IPipelineModel [00]
+{.openId=0, .sensorId={0 }, .sensorRawType={5 }, .is4CellSensor=true}
+{.mLogLevel=0, .mHalDeviceAdapter=0xb400007151113cd0}
+{.mUserName=, .mCallback=0x0, .mvOpenFutures#=0, .mSession=0x0}
+
+== error state (most recent at bottom) ==
+  [no events yet]
+
+== warning state (most recent at bottom) ==
+  [no events yet]
+
+== debug state (most recent at bottom) ==
+  [no events yet]
+
+
+## IPipelineModel [01]
+{.openId=1, .sensorId={1 }, .sensorRawType={5 }, .is4CellSensor=true}
+{.mLogLevel=0, .mHalDeviceAdapter=0xb400007151114ed0}
+{.mUserName=, .mCallback=0x0, .mvOpenFutures#=0, .mSession=0x0}
+
+== error state (most recent at bottom) ==
+  [no events yet]
+
+== warning state (most recent at bottom) ==
+  [no events yet]
+
+== debug state (most recent at bottom) ==
+  [no events yet]
+
+
+## IPipelineModel [02]
+{.openId=2, .sensorId={2 }, .sensorRawType={0 }}
+{.mLogLevel=0, .mHalDeviceAdapter=0xb400007151114a50}
+{.mUserName=, .mCallback=0x0, .mvOpenFutures#=0, .mSession=0x0}
+
+== error state (most recent at bottom) ==
+  [no events yet]
+
+== warning state (most recent at bottom) ==
+  [no events yet]
+
+== debug state (most recent at bottom) ==
+  [no events yet]
+
+
+## IPipelineModel [03]
+{.openId=3, .sensorId={3 }, .sensorRawType={1 }, .isVhdrSensor=true}
+{.mLogLevel=0, .mHalDeviceAdapter=0xb400007151116b50}
+{.mUserName=, .mCallback=0x0, .mvOpenFutures#=0, .mSession=0x0}
+
+== error state (most recent at bottom) ==
+  [no events yet]
+
+== warning state (most recent at bottom) ==
+  [no events yet]
+
+== debug state (most recent at bottom) ==
+  [no events yet]
+
+
+
+################################################################################
+## 11-22 14:19:05.134 (0)
+## NSCam::ULog
+Dump time: 12-30 09:53:19.656995
+Flushed!
+
+################################################################################
+## 11-22 14:19:09.132 (0)
+## NSCam::v3::IStreamInfoPluginManager
+Registered Plugin(s):
+{ .pluginId=P1STT .options=1 .variantData<1> } [libmtkcam_streaminfo_plugin-p1stt.so 1:0x88f76668f327236f]
+
+################################################################################
+## 11-22 14:19:29.111 (0)
+## NSCam::IIonDeviceProvider
+## Use shared ion device fd by default?(N), max fd limit:(soft/hard)=(32768/32768)
+## Shared ion device fd=-1 (usercount=0)
+
+################################################################################
+## 11-22 14:19:29.496 (0)
+## NSCam::IImageBufferHeapManager
+  11-22 14:19:29.496 cost(us):  352 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_0 heap-id:[ 12 ] buf{stride/size/pa/va}:[ (1536 24576 2ffff8000 72de374000) ] ion{fd/handle/size/pa/va}:[ (12/0 24576 2ffff8000 72de374000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):202
+      #lock:1 usage:0x60033
+      11-22 14:19:29.496 2708  P2_0
+  11-22 14:19:29.496 cost(us):  103 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_1 heap-id:[ 14 ] buf{stride/size/pa/va}:[ (1536 24576 2ffff0000 72de258000) ] ion{fd/handle/size/pa/va}:[ (14/0 24576 2ffff0000 72de258000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):65
+      #lock:1 usage:0x60033
+      11-22 14:19:29.496 2708  P2_1
+  11-22 14:19:29.496 cost(us):   85 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_2 heap-id:[ 15 ] buf{stride/size/pa/va}:[ (1536 24576 2fffe8000 72de12c000) ] ion{fd/handle/size/pa/va}:[ (15/0 24576 2fffe8000 72de12c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):49
+      #lock:1 usage:0x60033
+      11-22 14:19:29.496 2708  P2_2
+  11-22 14:19:29.496 cost(us):   82 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_3 heap-id:[ 16 ] buf{stride/size/pa/va}:[ (1536 24576 2fffe0000 72de07f000) ] ion{fd/handle/size/pa/va}:[ (16/0 24576 2fffe0000 72de07f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):48
+      #lock:1 usage:0x60033
+      11-22 14:19:29.497 2708  P2_3
+  11-22 14:19:29.497 cost(us):   75 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_4 heap-id:[ 17 ] buf{stride/size/pa/va}:[ (1536 24576 2fffd8000 72ddff8000) ] ion{fd/handle/size/pa/va}:[ (17/0 24576 2fffd8000 72ddff8000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):44
+      #lock:1 usage:0x60033
+      11-22 14:19:29.497 2708  P2_4
+  11-22 14:19:29.497 cost(us):   80 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_5 heap-id:[ 18 ] buf{stride/size/pa/va}:[ (1536 24576 2fffd0000 72ddfc4000) ] ion{fd/handle/size/pa/va}:[ (18/0 24576 2fffd0000 72ddfc4000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):46
+      #lock:1 usage:0x60033
+      11-22 14:19:29.497 2708  P2_5
+  11-22 14:19:29.497 cost(us):   74 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_6 heap-id:[ 19 ] buf{stride/size/pa/va}:[ (1536 24576 2fffc8000 72ddfbe000) ] ion{fd/handle/size/pa/va}:[ (19/0 24576 2fffc8000 72ddfbe000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):44
+      #lock:1 usage:0x60033
+      11-22 14:19:29.497 2708  P2_6
+  11-22 14:19:29.497 cost(us):   88 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_7 heap-id:[ 20 ] buf{stride/size/pa/va}:[ (1536 24576 2fffc0000 72ddf8b000) ] ion{fd/handle/size/pa/va}:[ (20/0 24576 2fffc0000 72ddf8b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):55
+      #lock:1 usage:0x60033
+      11-22 14:19:29.497 2708  P2_7
+  11-22 14:19:29.499 cost(us):  139 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_0 heap-id:[ 33 ] buf{stride/size/pa/va}:[ (1536 24576 2fff58000 72dde21000) ] ion{fd/handle/size/pa/va}:[ (33/0 24576 2fff58000 72dde21000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):81
+      #lock:1 usage:0x60033
+      11-22 14:19:29.499 2708  TSF_RingBuf_0
+  11-22 14:19:29.499 cost(us):   98 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_1 heap-id:[ 34 ] buf{stride/size/pa/va}:[ (1536 24576 2fff50000 72dde1b000) ] ion{fd/handle/size/pa/va}:[ (34/0 24576 2fff50000 72dde1b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):60
+      #lock:1 usage:0x60033
+      11-22 14:19:29.499 2708  TSF_RingBuf_1
+  11-22 14:19:29.499 cost(us):   72 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_2 heap-id:[ 35 ] buf{stride/size/pa/va}:[ (1536 24576 2fff48000 72dde14000) ] ion{fd/handle/size/pa/va}:[ (35/0 24576 2fff48000 72dde14000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):45
+      #lock:1 usage:0x60033
+      11-22 14:19:29.499 2708  TSF_RingBuf_2
+  11-22 14:19:29.499 cost(us):   77 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_3 heap-id:[ 36 ] buf{stride/size/pa/va}:[ (1536 24576 2fff40000 72dde0e000) ] ion{fd/handle/size/pa/va}:[ (36/0 24576 2fff40000 72dde0e000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):51
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  TSF_RingBuf_3
+  11-22 14:19:29.500 cost(us):   73 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_4 heap-id:[ 37 ] buf{stride/size/pa/va}:[ (1536 24576 2fff38000 72dde08000) ] ion{fd/handle/size/pa/va}:[ (37/0 24576 2fff38000 72dde08000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):44
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  TSF_RingBuf_4
+  11-22 14:19:29.500 cost(us):   81 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_5 heap-id:[ 38 ] buf{stride/size/pa/va}:[ (1536 24576 2fff30000 72dde02000) ] ion{fd/handle/size/pa/va}:[ (38/0 24576 2fff30000 72dde02000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):51
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  TSF_RingBuf_5
+  11-22 14:19:29.500 cost(us):   72 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_6 heap-id:[ 39 ] buf{stride/size/pa/va}:[ (1536 24576 2fff28000 72dddfc000) ] ion{fd/handle/size/pa/va}:[ (39/0 24576 2fff28000 72dddfc000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):46
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  TSF_RingBuf_6
+  11-22 14:19:29.500 cost(us):   72 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_7 heap-id:[ 40 ] buf{stride/size/pa/va}:[ (1536 24576 2fff20000 72dddf6000) ] ion{fd/handle/size/pa/va}:[ (40/0 24576 2fff20000 72dddf6000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):45
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  TSF_RingBuf_7
+  11-22 14:19:29.500 cost(us):   75 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_0 heap-id:[ 41 ] buf{stride/size/pa/va}:[ (1536 24576 2fff18000 72dddf0000) ] ion{fd/handle/size/pa/va}:[ (41/0 24576 2fff18000 72dddf0000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):42
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  GuMerge_RingBuf_0
+  11-22 14:19:29.500 cost(us):   70 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_1 heap-id:[ 42 ] buf{stride/size/pa/va}:[ (1536 24576 2fff10000 72dddd1000) ] ion{fd/handle/size/pa/va}:[ (42/0 24576 2fff10000 72dddd1000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):43
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  GuMerge_RingBuf_1
+  11-22 14:19:29.500 cost(us):   85 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_2 heap-id:[ 43 ] buf{stride/size/pa/va}:[ (1536 24576 2fff08000 72dddcb000) ] ion{fd/handle/size/pa/va}:[ (43/0 24576 2fff08000 72dddcb000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):48
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  GuMerge_RingBuf_2
+  11-22 14:19:29.500 cost(us):  116 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_3 heap-id:[ 44 ] buf{stride/size/pa/va}:[ (1536 24576 2fff00000 72dddc5000) ] ion{fd/handle/size/pa/va}:[ (44/0 24576 2fff00000 72dddc5000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):72
+      #lock:1 usage:0x60033
+      11-22 14:19:29.500 2708  GuMerge_RingBuf_3
+  11-22 14:19:29.500 cost(us):  118 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_4 heap-id:[ 45 ] buf{stride/size/pa/va}:[ (1536 24576 2ffef8000 72dddbf000) ] ion{fd/handle/size/pa/va}:[ (45/0 24576 2ffef8000 72dddbf000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):73
+      #lock:1 usage:0x60033
+      11-22 14:19:29.501 2708  GuMerge_RingBuf_4
+  11-22 14:19:29.501 cost(us):  106 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_5 heap-id:[ 46 ] buf{stride/size/pa/va}:[ (1536 24576 2ffef0000 72dddb9000) ] ion{fd/handle/size/pa/va}:[ (46/0 24576 2ffef0000 72dddb9000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):68
+      #lock:1 usage:0x60033
+      11-22 14:19:29.501 2708  GuMerge_RingBuf_5
+  11-22 14:19:29.501 cost(us):  106 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_6 heap-id:[ 47 ] buf{stride/size/pa/va}:[ (1536 24576 2ffee8000 72dddb3000) ] ion{fd/handle/size/pa/va}:[ (47/0 24576 2ffee8000 72dddb3000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):67
+      #lock:1 usage:0x60033
+      11-22 14:19:29.501 2708  GuMerge_RingBuf_6
+  11-22 14:19:29.501 cost(us):  118 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_7 heap-id:[ 48 ] buf{stride/size/pa/va}:[ (1536 24576 2ffee0000 72dddad000) ] ion{fd/handle/size/pa/va}:[ (48/0 24576 2ffee0000 72dddad000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):76
+      #lock:1 usage:0x60033
+      11-22 14:19:29.501 2708  GuMerge_RingBuf_7
+  11-22 14:19:29.508 cost(us):  159 #strong:2-1        2x1    STA_BYTE(0x2400) IonHeap BPCI_tbl_default heap-id:[ 49 ] buf{stride/size/pa/va}:[ (2 2 2ffedf000 72de46c000) ] ion{fd/handle/size/pa/va}:[ (49/0 2 2ffedf000 72de46c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):95
+      #lock:1 usage:0x60033
+      11-22 14:19:29.508 2708  BPCI_tbl_default
+  11-22 14:19:29.969 cost(us):  264 #strong:2-1   496768x1    BLOB(0x21) IonHeap 3dnr_HAL heap-id:[ 130 ] buf{stride/size/pa/va}:[ (496768 496768 00000000 6fcb035000) ] ion{fd/handle/size/pa/va}:[ (130/0 496768 00000000 6fcb035000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):238
+      #lock:1 usage:0xff
+      11-22 14:19:29.969 2761  TnrWorkBuf
+  11-22 16:32:44.041 cost(us):  381 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_0 heap-id:[ 22 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe18000 72de002000) ] ion{fd/handle/size/pa/va}:[ (22/0 24576 2ffe18000 72de002000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):242
+      #lock:1 usage:0x60033
+      11-22 16:32:44.042 13394 P2_0
+  11-22 16:32:44.042 cost(us):  166 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_1 heap-id:[ 24 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe20000 72ddf85000) ] ion{fd/handle/size/pa/va}:[ (24/0 24576 2ffe20000 72ddf85000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):109
+      #lock:1 usage:0x60033
+      11-22 16:32:44.042 13394 P2_1
+  11-22 16:32:44.042 cost(us):  146 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_2 heap-id:[ 25 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe28000 72ddedd000) ] ion{fd/handle/size/pa/va}:[ (25/0 24576 2ffe28000 72ddedd000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):95
+      #lock:1 usage:0x60033
+      11-22 16:32:44.042 13394 P2_2
+  11-22 16:32:44.042 cost(us):  138 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_3 heap-id:[ 26 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe30000 72dded7000) ] ion{fd/handle/size/pa/va}:[ (26/0 24576 2ffe30000 72dded7000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):90
+      #lock:1 usage:0x60033
+      11-22 16:32:44.042 13394 P2_3
+  11-22 16:32:44.042 cost(us):  140 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_4 heap-id:[ 27 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe10000 72dde3d000) ] ion{fd/handle/size/pa/va}:[ (27/0 24576 2ffe10000 72dde3d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):85
+      #lock:1 usage:0x60033
+      11-22 16:32:44.042 13394 P2_4
+  11-22 16:32:44.042 cost(us):  180 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_5 heap-id:[ 28 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe08000 72dde2d000) ] ion{fd/handle/size/pa/va}:[ (28/0 24576 2ffe08000 72dde2d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):127
+      #lock:1 usage:0x60033
+      11-22 16:32:44.043 13394 P2_5
+  11-22 16:32:44.043 cost(us):  141 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_6 heap-id:[ 29 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe00000 72dde27000) ] ion{fd/handle/size/pa/va}:[ (29/0 24576 2ffe00000 72dde27000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):88
+      #lock:1 usage:0x60033
+      11-22 16:32:44.043 13394 P2_6
+  11-22 16:32:44.043 cost(us):  144 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_7 heap-id:[ 30 ] buf{stride/size/pa/va}:[ (1536 24576 2ffdf8000 72ddd9c000) ] ion{fd/handle/size/pa/va}:[ (30/0 24576 2ffdf8000 72ddd9c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):89
+      #lock:1 usage:0x60033
+      11-22 16:32:44.043 13394 P2_7
+  11-22 16:32:44.049 cost(us):  392 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_0 heap-id:[ 67 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd90000 72ddbb7000) ] ion{fd/handle/size/pa/va}:[ (67/0 24576 2ffd90000 72ddbb7000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):252
+      #lock:1 usage:0x60033
+      11-22 16:32:44.049 13394 TSF_RingBuf_0
+  11-22 16:32:44.049 cost(us):  197 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_1 heap-id:[ 68 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd88000 72ddbb1000) ] ion{fd/handle/size/pa/va}:[ (68/0 24576 2ffd88000 72ddbb1000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):118
+      #lock:1 usage:0x60033
+      11-22 16:32:44.049 13394 TSF_RingBuf_1
+  11-22 16:32:44.049 cost(us):  146 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_2 heap-id:[ 69 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd80000 72ddbab000) ] ion{fd/handle/size/pa/va}:[ (69/0 24576 2ffd80000 72ddbab000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):92
+      #lock:1 usage:0x60033
+      11-22 16:32:44.049 13394 TSF_RingBuf_2
+  11-22 16:32:44.049 cost(us):  140 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_3 heap-id:[ 70 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd78000 72ddba5000) ] ion{fd/handle/size/pa/va}:[ (70/0 24576 2ffd78000 72ddba5000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):90
+      #lock:1 usage:0x60033
+      11-22 16:32:44.050 13394 TSF_RingBuf_3
+  11-22 16:32:44.050 cost(us):  135 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_4 heap-id:[ 71 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd70000 72ddb77000) ] ion{fd/handle/size/pa/va}:[ (71/0 24576 2ffd70000 72ddb77000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):86
+      #lock:1 usage:0x60033
+      11-22 16:32:44.050 13394 TSF_RingBuf_4
+  11-22 16:32:44.050 cost(us):  134 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_5 heap-id:[ 72 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd68000 72dda3c000) ] ion{fd/handle/size/pa/va}:[ (72/0 24576 2ffd68000 72dda3c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):87
+      #lock:1 usage:0x60033
+      11-22 16:32:44.050 13394 TSF_RingBuf_5
+  11-22 16:32:44.050 cost(us):  138 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_6 heap-id:[ 73 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd60000 72dd97c000) ] ion{fd/handle/size/pa/va}:[ (73/0 24576 2ffd60000 72dd97c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):88
+      #lock:1 usage:0x60033
+      11-22 16:32:44.050 13394 TSF_RingBuf_6
+  11-22 16:32:44.050 cost(us):  151 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_7 heap-id:[ 74 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd58000 72dd976000) ] ion{fd/handle/size/pa/va}:[ (74/0 24576 2ffd58000 72dd976000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):95
+      #lock:1 usage:0x60033
+      11-22 16:32:44.050 13394 TSF_RingBuf_7
+  11-22 16:32:44.050 cost(us):  143 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_0 heap-id:[ 75 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd50000 72dd970000) ] ion{fd/handle/size/pa/va}:[ (75/0 24576 2ffd50000 72dd970000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):89
+      #lock:1 usage:0x60033
+      11-22 16:32:44.051 13394 GuMerge_RingBuf_0
+  11-22 16:32:44.051 cost(us):  142 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_1 heap-id:[ 76 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd48000 72dd96a000) ] ion{fd/handle/size/pa/va}:[ (76/0 24576 2ffd48000 72dd96a000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):87
+      #lock:1 usage:0x60033
+      11-22 16:32:44.051 13394 GuMerge_RingBuf_1
+  11-22 16:32:44.051 cost(us):  138 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_2 heap-id:[ 77 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd40000 72dd925000) ] ion{fd/handle/size/pa/va}:[ (77/0 24576 2ffd40000 72dd925000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):87
+      #lock:1 usage:0x60033
+      11-22 16:32:44.051 13394 GuMerge_RingBuf_2
+  11-22 16:32:44.051 cost(us):  142 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_3 heap-id:[ 78 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd38000 72dd91f000) ] ion{fd/handle/size/pa/va}:[ (78/0 24576 2ffd38000 72dd91f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):88
+      #lock:1 usage:0x60033
+      11-22 16:32:44.051 13394 GuMerge_RingBuf_3
+  11-22 16:32:44.051 cost(us):  133 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_4 heap-id:[ 79 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd30000 72dd8d9000) ] ion{fd/handle/size/pa/va}:[ (79/0 24576 2ffd30000 72dd8d9000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):86
+      #lock:1 usage:0x60033
+      11-22 16:32:44.051 13394 GuMerge_RingBuf_4
+  11-22 16:32:44.051 cost(us):  183 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_5 heap-id:[ 80 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd28000 72dd8d3000) ] ion{fd/handle/size/pa/va}:[ (80/0 24576 2ffd28000 72dd8d3000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):132
+      #lock:1 usage:0x60033
+      11-22 16:32:44.052 13394 GuMerge_RingBuf_5
+  11-22 16:32:44.052 cost(us):  129 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_6 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (1536 24576 2ffd20000 72dd8cd000) ] ion{fd/handle/size/pa/va}:[ (82/0 24576 2ffd20000 72dd8cd000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):83
+      #lock:1 usage:0x60033
+      11-22 16:32:44.052 13394 GuMerge_RingBuf_6
+  11-22 16:32:44.052 cost(us):  141 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_7 heap-id:[ 81 ] buf{stride/size/pa/va}:[ (1536 24576 2f59e0000 72dd8c7000) ] ion{fd/handle/size/pa/va}:[ (81/0 24576 2f59e0000 72dd8c7000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):86
+      #lock:1 usage:0x60033
+      11-22 16:32:44.052 13394 GuMerge_RingBuf_7
+  11-22 16:32:44.069 cost(us):  207 #strong:2-1        2x1    STA_BYTE(0x2400) IonHeap BPCI_tbl_default heap-id:[ 83 ] buf{stride/size/pa/va}:[ (2 2 2ffd1f000 72de46b000) ] ion{fd/handle/size/pa/va}:[ (83/0 2 2ffd1f000 72de46b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):120
+      #lock:1 usage:0x60033
+      11-22 16:32:44.069 13394 BPCI_tbl_default
+  11-22 16:32:44.555 cost(us):  217 #strong:2-1   496768x1    BLOB(0x21) IonHeap 3dnr_HAL heap-id:[ 234 ] buf{stride/size/pa/va}:[ (496768 496768 00000000 6fc5f10000) ] ion{fd/handle/size/pa/va}:[ (234/0 496768 00000000 6fc5f10000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):181
+      #lock:1 usage:0xff
+      11-22 16:32:44.556 13431 TnrWorkBuf
+  11-22 16:32:52.214 cost(us):  234 #strong:2-1    20736x1    STA_BYTE(0x2400) IonHeap PDTblGen heap-id:[ 310 ] buf{stride/size/pa/va}:[ (20736 20736 2deff8000 72dd370000) ] ion{fd/handle/size/pa/va}:[ (310/0 20736 2deff8000 72dd370000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):119
+      #lock:1 usage:0x60033
+      11-22 16:32:52.214 13439 PDTblGen
+  11-22 16:32:52.214 cost(us):  153 #strong:2-1    20736x1    STA_BYTE(0x2400) IonHeap PDTblGen heap-id:[ 311 ] buf{stride/size/pa/va}:[ (20736 20736 2deff0000 72dd1f0000) ] ion{fd/handle/size/pa/va}:[ (311/0 20736 2deff0000 72dd1f0000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):89
+      #lock:1 usage:0x60033
+      11-22 16:32:52.214 13439 PDTblGen
+  11-23 12:24:27.903 cost(us):  126 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_0 heap-id:[ 23 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc00000 72ddd8c000) ] ion{fd/handle/size/pa/va}:[ (23/0 24576 2ffc00000 72ddd8c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):83
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_0
+  11-23 12:24:27.903 cost(us):   62 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_1 heap-id:[ 32 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc08000 72ddd86000) ] ion{fd/handle/size/pa/va}:[ (32/0 24576 2ffc08000 72ddd86000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):38
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_1
+  11-23 12:24:27.903 cost(us):   50 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_2 heap-id:[ 50 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc10000 72ddd80000) ] ion{fd/handle/size/pa/va}:[ (50/0 24576 2ffc10000 72ddd80000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):30
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_2
+  11-23 12:24:27.903 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_3 heap-id:[ 52 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc18000 72ddd1d000) ] ion{fd/handle/size/pa/va}:[ (52/0 24576 2ffc18000 72ddd1d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_3
+  11-23 12:24:27.903 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_4 heap-id:[ 53 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc20000 72ddd17000) ] ion{fd/handle/size/pa/va}:[ (53/0 24576 2ffc20000 72ddd17000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):24
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_4
+  11-23 12:24:27.903 cost(us):   41 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_5 heap-id:[ 54 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc28000 72ddcd8000) ] ion{fd/handle/size/pa/va}:[ (54/0 24576 2ffc28000 72ddcd8000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):24
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_5
+  11-23 12:24:27.903 cost(us):   41 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_6 heap-id:[ 55 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc30000 72ddcd2000) ] ion{fd/handle/size/pa/va}:[ (55/0 24576 2ffc30000 72ddcd2000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.903 2877  P2_6
+  11-23 12:24:27.903 cost(us):   45 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_7 heap-id:[ 56 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc38000 72ddc3e000) ] ion{fd/handle/size/pa/va}:[ (56/0 24576 2ffc38000 72ddc3e000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:27.904 2877  P2_7
+  11-23 12:24:27.907 cost(us):  114 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_0 heap-id:[ 94 ] buf{stride/size/pa/va}:[ (1536 24576 2ffeb8000 72dd63f000) ] ion{fd/handle/size/pa/va}:[ (94/0 24576 2ffeb8000 72dd63f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):66
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_0
+  11-23 12:24:27.907 cost(us):   59 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_1 heap-id:[ 95 ] buf{stride/size/pa/va}:[ (1536 24576 2ffec0000 72dd639000) ] ion{fd/handle/size/pa/va}:[ (95/0 24576 2ffec0000 72dd639000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):38
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_1
+  11-23 12:24:27.907 cost(us):   46 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_2 heap-id:[ 96 ] buf{stride/size/pa/va}:[ (1536 24576 2ffec8000 72dd633000) ] ion{fd/handle/size/pa/va}:[ (96/0 24576 2ffec8000 72dd633000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_2
+  11-23 12:24:27.907 cost(us):   46 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_3 heap-id:[ 98 ] buf{stride/size/pa/va}:[ (1536 24576 2ffeb0000 72dd629000) ] ion{fd/handle/size/pa/va}:[ (98/0 24576 2ffeb0000 72dd629000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_3
+  11-23 12:24:27.907 cost(us):   47 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_4 heap-id:[ 99 ] buf{stride/size/pa/va}:[ (1536 24576 2f5d90000 72dd5ed000) ] ion{fd/handle/size/pa/va}:[ (99/0 24576 2f5d90000 72dd5ed000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):29
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_4
+  11-23 12:24:27.907 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_5 heap-id:[ 100 ] buf{stride/size/pa/va}:[ (1536 24576 2f5d58000 72dd5d2000) ] ion{fd/handle/size/pa/va}:[ (100/0 24576 2f5d58000 72dd5d2000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_5
+  11-23 12:24:27.907 cost(us):   42 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_6 heap-id:[ 101 ] buf{stride/size/pa/va}:[ (1536 24576 2f5dd0000 72dd5cc000) ] ion{fd/handle/size/pa/va}:[ (101/0 24576 2f5dd0000 72dd5cc000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_6
+  11-23 12:24:27.907 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_7 heap-id:[ 102 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe80000 72dd5c6000) ] ion{fd/handle/size/pa/va}:[ (102/0 24576 2ffe80000 72dd5c6000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  TSF_RingBuf_7
+  11-23 12:24:27.907 cost(us):   40 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_0 heap-id:[ 103 ] buf{stride/size/pa/va}:[ (1536 24576 2f5d10000 72dd5c0000) ] ion{fd/handle/size/pa/va}:[ (103/0 24576 2f5d10000 72dd5c0000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):24
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  GuMerge_RingBuf_0
+  11-23 12:24:27.907 cost(us):   45 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_1 heap-id:[ 104 ] buf{stride/size/pa/va}:[ (1536 24576 2f5d50000 72dd5ba000) ] ion{fd/handle/size/pa/va}:[ (104/0 24576 2f5d50000 72dd5ba000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:27.907 2877  GuMerge_RingBuf_1
+  11-23 12:24:27.907 cost(us):   42 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_2 heap-id:[ 105 ] buf{stride/size/pa/va}:[ (1536 24576 2f5db0000 72dd5b4000) ] ion{fd/handle/size/pa/va}:[ (105/0 24576 2f5db0000 72dd5b4000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):25
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_2
+  11-23 12:24:27.908 cost(us):   42 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_3 heap-id:[ 106 ] buf{stride/size/pa/va}:[ (1536 24576 2f5d18000 72dd5ae000) ] ion{fd/handle/size/pa/va}:[ (106/0 24576 2f5d18000 72dd5ae000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):25
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_3
+  11-23 12:24:27.908 cost(us):   43 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_4 heap-id:[ 109 ] buf{stride/size/pa/va}:[ (1536 24576 2ffe88000 72dd5a8000) ] ion{fd/handle/size/pa/va}:[ (109/0 24576 2ffe88000 72dd5a8000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_4
+  11-23 12:24:27.908 cost(us):   42 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_5 heap-id:[ 110 ] buf{stride/size/pa/va}:[ (1536 24576 2f1fe0000 72dd5a2000) ] ion{fd/handle/size/pa/va}:[ (110/0 24576 2f1fe0000 72dd5a2000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):24
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_5
+  11-23 12:24:27.908 cost(us):   43 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_6 heap-id:[ 111 ] buf{stride/size/pa/va}:[ (1536 24576 2f1fe8000 72dd58a000) ] ion{fd/handle/size/pa/va}:[ (111/0 24576 2f1fe8000 72dd58a000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):24
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_6
+  11-23 12:24:27.908 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_7 heap-id:[ 112 ] buf{stride/size/pa/va}:[ (1536 24576 2f1ff0000 72dd584000) ] ion{fd/handle/size/pa/va}:[ (112/0 24576 2f1ff0000 72dd584000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):26
+      #lock:1 usage:0x60033
+      11-23 12:24:27.908 2877  GuMerge_RingBuf_7
+  11-23 12:24:27.913 cost(us):  106 #strong:2-1        2x1    STA_BYTE(0x2400) IonHeap BPCI_tbl_default heap-id:[ 113 ] buf{stride/size/pa/va}:[ (2 2 2e85fd000 72de46a000) ] ion{fd/handle/size/pa/va}:[ (113/0 2 2e85fd000 72de46a000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):64
+      #lock:1 usage:0x60033
+      11-23 12:24:27.913 2877  BPCI_tbl_default
+  11-23 12:24:31.961 cost(us):  129 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_0 heap-id:[ 31 ] buf{stride/size/pa/va}:[ (1536 24576 2f93c0000 72dd8c1000) ] ion{fd/handle/size/pa/va}:[ (31/0 24576 2f93c0000 72dd8c1000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):86
+      #lock:1 usage:0x60033
+      11-23 12:24:31.961 3152  P2_0
+  11-23 12:24:31.961 cost(us):  148 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_1 heap-id:[ 64 ] buf{stride/size/pa/va}:[ (1536 24576 2eeae8000 72dd874000) ] ion{fd/handle/size/pa/va}:[ (64/0 24576 2eeae8000 72dd874000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):105
+      #lock:1 usage:0x60033
+      11-23 12:24:31.961 3152  P2_1
+  11-23 12:24:31.961 cost(us):   69 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_2 heap-id:[ 65 ] buf{stride/size/pa/va}:[ (1536 24576 2eeaf0000 72dd7c3000) ] ion{fd/handle/size/pa/va}:[ (65/0 24576 2eeaf0000 72dd7c3000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):37
+      #lock:1 usage:0x60033
+      11-23 12:24:31.961 3152  P2_2
+  11-23 12:24:31.961 cost(us):   52 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_3 heap-id:[ 66 ] buf{stride/size/pa/va}:[ (1536 24576 2eeaf8000 72dd7bd000) ] ion{fd/handle/size/pa/va}:[ (66/0 24576 2eeaf8000 72dd7bd000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):21
+      #lock:1 usage:0x60033
+      11-23 12:24:31.961 3152  P2_3
+  11-23 12:24:31.961 cost(us):   52 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_4 heap-id:[ 84 ] buf{stride/size/pa/va}:[ (1536 24576 2ffc60000 72dd786000) ] ion{fd/handle/size/pa/va}:[ (84/0 24576 2ffc60000 72dd786000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):20
+      #lock:1 usage:0x60033
+      11-23 12:24:31.962 3152  P2_4
+  11-23 12:24:31.962 cost(us):   52 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_5 heap-id:[ 85 ] buf{stride/size/pa/va}:[ (1536 24576 2ffbd0000 72dd780000) ] ion{fd/handle/size/pa/va}:[ (85/0 24576 2ffbd0000 72dd780000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):19
+      #lock:1 usage:0x60033
+      11-23 12:24:31.962 3152  P2_5
+  11-23 12:24:31.962 cost(us):   77 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_6 heap-id:[ 86 ] buf{stride/size/pa/va}:[ (1536 24576 2ffbc8000 72dd77a000) ] ion{fd/handle/size/pa/va}:[ (86/0 24576 2ffbc8000 72dd77a000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):19
+      #lock:1 usage:0x60033
+      11-23 12:24:31.962 3152  P2_6
+  11-23 12:24:31.962 cost(us):   50 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_7 heap-id:[ 87 ] buf{stride/size/pa/va}:[ (1536 24576 2ffbc0000 72dd71b000) ] ion{fd/handle/size/pa/va}:[ (87/0 24576 2ffbc0000 72dd71b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):19
+      #lock:1 usage:0x60033
+      11-23 12:24:31.962 3152  P2_7
+  11-23 12:24:31.963 cost(us):   91 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_0 heap-id:[ 123 ] buf{stride/size/pa/va}:[ (1536 24576 2ffbb8000 72dd3c4000) ] ion{fd/handle/size/pa/va}:[ (123/0 24576 2ffbb8000 72dd3c4000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):54
+      #lock:1 usage:0x60033
+      11-23 12:24:31.963 3152  TSF_RingBuf_0
+  11-23 12:24:31.963 cost(us):   58 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_1 heap-id:[ 124 ] buf{stride/size/pa/va}:[ (1536 24576 2ffbb0000 72dd3be000) ] ion{fd/handle/size/pa/va}:[ (124/0 24576 2ffbb0000 72dd3be000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):37
+      #lock:1 usage:0x60033
+      11-23 12:24:31.963 3152  TSF_RingBuf_1
+  11-23 12:24:31.963 cost(us):   45 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_2 heap-id:[ 125 ] buf{stride/size/pa/va}:[ (1536 24576 2ffba8000 72dd37d000) ] ion{fd/handle/size/pa/va}:[ (125/0 24576 2ffba8000 72dd37d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.963 3152  TSF_RingBuf_2
+  11-23 12:24:31.963 cost(us):   41 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_3 heap-id:[ 126 ] buf{stride/size/pa/va}:[ (1536 24576 2ffba0000 72dd377000) ] ion{fd/handle/size/pa/va}:[ (126/0 24576 2ffba0000 72dd377000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):25
+      #lock:1 usage:0x60033
+      11-23 12:24:31.963 3152  TSF_RingBuf_3
+  11-23 12:24:31.963 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_4 heap-id:[ 127 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb98000 72dd353000) ] ion{fd/handle/size/pa/va}:[ (127/0 24576 2ffb98000 72dd353000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:31.963 3152  TSF_RingBuf_4
+  11-23 12:24:31.963 cost(us):   43 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_5 heap-id:[ 128 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb90000 72dd34d000) ] ion{fd/handle/size/pa/va}:[ (128/0 24576 2ffb90000 72dd34d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  TSF_RingBuf_5
+  11-23 12:24:31.964 cost(us):   44 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_6 heap-id:[ 129 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb88000 72dd347000) ] ion{fd/handle/size/pa/va}:[ (129/0 24576 2ffb88000 72dd347000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  TSF_RingBuf_6
+  11-23 12:24:31.964 cost(us):   47 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_7 heap-id:[ 131 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb80000 72dd341000) ] ion{fd/handle/size/pa/va}:[ (131/0 24576 2ffb80000 72dd341000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  TSF_RingBuf_7
+  11-23 12:24:31.964 cost(us):   52 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_0 heap-id:[ 132 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb78000 72dd33b000) ] ion{fd/handle/size/pa/va}:[ (132/0 24576 2ffb78000 72dd33b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):34
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_0
+  11-23 12:24:31.964 cost(us):   48 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_1 heap-id:[ 134 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb70000 72dd335000) ] ion{fd/handle/size/pa/va}:[ (134/0 24576 2ffb70000 72dd335000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):29
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_1
+  11-23 12:24:31.964 cost(us):   45 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_2 heap-id:[ 135 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb68000 72dd32f000) ] ion{fd/handle/size/pa/va}:[ (135/0 24576 2ffb68000 72dd32f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_2
+  11-23 12:24:31.964 cost(us):   48 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_3 heap-id:[ 136 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb60000 72dd329000) ] ion{fd/handle/size/pa/va}:[ (136/0 24576 2ffb60000 72dd329000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):29
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_3
+  11-23 12:24:31.964 cost(us):   45 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_4 heap-id:[ 137 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb58000 72dd323000) ] ion{fd/handle/size/pa/va}:[ (137/0 24576 2ffb58000 72dd323000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_4
+  11-23 12:24:31.964 cost(us):   47 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_5 heap-id:[ 138 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb50000 72dd2d2000) ] ion{fd/handle/size/pa/va}:[ (138/0 24576 2ffb50000 72dd2d2000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):27
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_5
+  11-23 12:24:31.964 cost(us):   42 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_6 heap-id:[ 139 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb48000 72dd2cc000) ] ion{fd/handle/size/pa/va}:[ (139/0 24576 2ffb48000 72dd2cc000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):25
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_6
+  11-23 12:24:31.964 cost(us):   49 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap GuMerge_RingBuf_7 heap-id:[ 140 ] buf{stride/size/pa/va}:[ (1536 24576 2ffb40000 72dd2c6000) ] ion{fd/handle/size/pa/va}:[ (140/0 24576 2ffb40000 72dd2c6000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):30
+      #lock:1 usage:0x60033
+      11-23 12:24:31.964 3152  GuMerge_RingBuf_7
+  11-23 12:24:31.968 cost(us):  113 #strong:2-1        2x1    STA_BYTE(0x2400) IonHeap BPCI_tbl_default heap-id:[ 141 ] buf{stride/size/pa/va}:[ (2 2 2f4fd6000 72de469000) ] ion{fd/handle/size/pa/va}:[ (141/0 2 2f4fd6000 72de469000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):71
+      #lock:1 usage:0x60033
+      11-23 12:24:31.968 3152  BPCI_tbl_default
+  11-23 12:24:32.319 cost(us):   88 #strong:2-1   496768x1    BLOB(0x21) IonHeap 3dnr_HAL heap-id:[ 320 ] buf{stride/size/pa/va}:[ (496768 496768 00000000 6f92bfe000) ] ion{fd/handle/size/pa/va}:[ (320/0 496768 00000000 6f92bfe000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):74
+      #lock:1 usage:0xff
+      11-23 12:24:32.319 3198  TnrWorkBuf
+  11-26 18:01:37.452 cost(us):  787 #strong:2-1   496768x1    BLOB(0x21) IonHeap 3dnr_HAL heap-id:[ 348 ] buf{stride/size/pa/va}:[ (496768 496768 00000000 6fac1e9000) ] ion{fd/handle/size/pa/va}:[ (348/0 496768 00000000 6fac1e9000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):772
+      #lock:1 usage:0xff
+      11-26 18:01:37.453 31615 TnrWorkBuf
+
+################################################################################
+## 11-22 14:19:29.537 (0)
+## NSCam::v3::NSPipelineContext::IPipelineContextManager
+
+################################################################################
+## 11-22 14:19:34.667 (0)
+## NSCam::IGenericContainerManager
+The number of container map: #0
+
+################################################################################
+## 11-22 14:19:05.134 (-1)
+## debug
+---
+## Reporting done - (12-30 09:53:19.693)
