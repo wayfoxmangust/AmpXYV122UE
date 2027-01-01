@@ -67,8 +67,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -164,8 +165,11 @@ class BleController(private val mainHandler: Handler) {
         }
         servicesDone = false
         subscribed = false
-        // mainHandler — колбэки идут с главного потока
+        // mainHandler — колбэки идут с главного потока.
+        // Оверлоад с Handler помечен deprecated, но недепрекейтеный вариант
+        // с Executor в этом SDK имеет другую сигнатуру — миграция в бэклоге.
         safe {
+            @Suppress("DEPRECATION")
             gatt = device.connectGatt(
                 context, false, callback,
                 BluetoothDevice.TRANSPORT_LE,
@@ -430,11 +434,13 @@ private fun BottomVideo(
     videoAlpha: Float = 1f
 ) {
     val context = LocalContext.current
-    val config = LocalConfiguration.current
+    val windowInfo = LocalWindowInfo.current
+    val density = LocalDensity.current
     // Пока метаданные не загружены — считаем ролик 16:9,
     // после onPrepared подставляем реальное соотношение сторон
     var aspect by remember { mutableFloatStateOf(16f / 9f) }
-    val videoHeight = (config.screenWidthDp / aspect).dp
+    val widthDp = with(density) { windowInfo.containerSize.width.toDp() }
+    val videoHeight = widthDp / aspect
 
     // Свежая ссылка на колбэк, чтобы завершение не поймало устаревшую лямбду
     val onLoopEndCurrent by rememberUpdatedState(onLoopEnd)
@@ -605,8 +611,19 @@ fun App() {
         // Переключение на AUX: показываем финальный ролик,
         // он сам погаснет после затухания последнего кадра
         if (it == 2) showConnectVideo = true
+        // Виджет: фиксируем состояние и перерисовываем
+        context.getSharedPreferences(AmpBleService.PREFS, Context.MODE_PRIVATE)
+            .edit { putInt(AmpBleService.KEY_INPUT, it - 1) }
+        AmpWidgetProvider.updateAll(context)
     }
-    ble.onVolumeChanged = { if (it in 0..30) volume = it.toFloat() }
+    ble.onVolumeChanged = {
+        if (it in 0..30) {
+            volume = it.toFloat()
+            context.getSharedPreferences(AmpBleService.PREFS, Context.MODE_PRIVATE)
+                .edit { putInt(AmpBleService.KEY_VOL, it) }
+            AmpWidgetProvider.updateAll(context)
+        }
+    }
 
     val needed = buildList {
         if (Build.VERSION.SDK_INT >= 31) {
@@ -614,6 +631,9 @@ fun App() {
             add(Manifest.permission.BLUETOOTH_CONNECT)
         } else {
             add(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            add(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 
@@ -677,6 +697,12 @@ fun App() {
             status = "Bluetooth выключен — включите его в настройках"
             return
         }
+        // bluetoothLeScanner возвращает null, пока BT ещё поднимается
+        val scanner = adapter.bluetoothLeScanner
+        if (scanner == null) {
+            status = "Сканер недоступен — Bluetooth ещё не готов"
+            return
+        }
         devices.clear()
         connState = ConnState.SCANNING
         showScanVideo = true   // новый поиск — скан-ролик играет заново
@@ -684,7 +710,7 @@ fun App() {
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
         try {
-            adapter.bluetoothLeScanner.startScan(listOf(filter), settings, scanCallback)
+            scanner.startScan(listOf(filter), settings, scanCallback)
         } catch (_: SecurityException) {
             status = "Нет разрешения на сканирование"
         }
@@ -819,6 +845,7 @@ fun App() {
                 }
             }
 
+            @Suppress("DEPRECATION")
             Slider(
                 value = volume,
                 onValueChange = { volume = it },

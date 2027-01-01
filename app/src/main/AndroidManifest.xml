@@ -7,8 +7,10 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -24,10 +26,11 @@
         <service
             android:name=".AmpBleService"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice"
-            tools:ignore="ForegroundServiceTypeRequiresPermission" />
+            android:foregroundServiceType="connectedDevice" />
 
-        <receiver android:name=".AmpWidgetProvider" android:exported="true">
+        <receiver
+            android:name=".AmpWidgetProvider"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.example.ampxy.BAR_TAP" />
