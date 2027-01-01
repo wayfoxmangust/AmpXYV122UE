@@ -15,15 +15,20 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.SurfaceTexture
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
-import android.os.Looper
 import android.util.Log
+import android.view.Surface
+import android.view.TextureView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -37,6 +42,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -46,27 +52,34 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import kotlinx.coroutines.delay
 import java.util.UUID
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 // ======== НАСТРОЙКИ ========
@@ -76,6 +89,16 @@ private const val DEBUG_DIAG = false
 
 // Время автопоиска сохранённого устройства при запуске
 private val AUTO_CONNECT_TIMEOUT = 5.seconds
+
+// Время затухания последнего кадра скан-ролика
+private val SCAN_VIDEO_FADE = 5.seconds
+
+// Время затухания последнего кадра финального ролика
+private val CONNECT_VIDEO_FADE = 5.seconds
+
+// Прозрачность роликов: 1.0 — непрозрачно, 0.6 — фон просвечивает на 40%
+private const val SCAN_VIDEO_ALPHA = 0.6f
+private const val CONNECT_VIDEO_ALPHA = 0.6f
 
 private const val TARGET_NAME = "XYV122UE"
 private const val PREFS_NAME = "ampxy"
@@ -390,6 +413,154 @@ fun SinWavesBackground() {
     }
 }
 
+// ======== ВИДЕО: ОБЩАЯ БАЗА ========
+
+// Ролик внизу экрана с сохранением пропорций.
+// Плеер — MediaPlayer поверх TextureView: альфа и затухание
+// применяются гарантированно, в отличие от VideoView/SurfaceView.
+// Высота полосы считается из реального соотношения сторон кадра.
+@Composable
+private fun BottomVideo(
+    resourceId: Int,
+    modifier: Modifier,
+    holdOnLastFrame: Duration,
+    fadeOut: Duration,
+    onLoopEnd: () -> Unit,
+    restartAfterPause: Boolean,
+    videoAlpha: Float = 1f
+) {
+    val context = LocalContext.current
+    val config = LocalConfiguration.current
+    // Пока метаданные не загружены — считаем ролик 16:9,
+    // после onPrepared подставляем реальное соотношение сторон
+    var aspect by remember { mutableFloatStateOf(16f / 9f) }
+    val videoHeight = (config.screenWidthDp / aspect).dp
+
+    // Свежая ссылка на колбэк, чтобы завершение не поймало устаревшую лямбду
+    val onLoopEndCurrent by rememberUpdatedState(onLoopEnd)
+
+    // Ролик доиграл: дальше фазой управляет LaunchedEffect
+    var ended by remember { mutableStateOf(false) }
+
+    // Затухание: 1 — полноцветно, 0 — полностью прозрачно
+    val fade = remember { Animatable(1f) }
+
+    // Плеер живёт в состоянии, доступен и колбэкам, и LaunchedEffect
+    val player = remember { MediaPlayer() }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            player.setSurface(null)
+            player.release()
+        }
+    }
+
+    // Финализация после конца ролика — управляется состоянием, а не потоком плеера
+    LaunchedEffect(ended) {
+        if (!ended) return@LaunchedEffect
+        if (restartAfterPause) {
+            // Скан-ролик: пауза на последнем кадре, потом рестарт с начала
+            delay(holdOnLastFrame)
+            player.seekTo(0)
+            player.start()
+            ended = false
+        } else if (fadeOut > Duration.ZERO) {
+            // Ролик: последний кадр тает fadeOut,
+            // затем поле плеера уходит с экрана
+            fade.animateTo(0f, tween(fadeOut.inWholeMilliseconds.toInt()))
+            onLoopEndCurrent()
+        } else {
+            delay(holdOnLastFrame)
+            onLoopEndCurrent()
+        }
+    }
+
+    AndroidView(
+        factory = { ctx ->
+            TextureView(ctx).apply {
+                surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                    override fun onSurfaceTextureAvailable(
+                        st: SurfaceTexture, width: Int, height: Int
+                    ) {
+                        try {
+                            player.setSurface(Surface(st))
+                            // Современная замена устаревшему setAudioStreamType
+                            player.setAudioAttributes(
+                                AudioAttributes.Builder()
+                                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                    .build()
+                            )
+                            player.setDataSource(
+                                context,
+                                "android.resource://${context.packageName}/$resourceId".toUri()
+                            )
+                            player.isLooping = false
+                            player.setVolume(0f, 0f)   // без звука; убери, если нужен звук
+                            player.setOnPreparedListener { mp ->
+                                if (mp.videoWidth > 0 && mp.videoHeight > 0) {
+                                    aspect = mp.videoWidth.toFloat() / mp.videoHeight
+                                }
+                                mp.start()
+                            }
+                            player.setOnCompletionListener { ended = true }
+                            player.prepareAsync()
+                        } catch (_: Exception) {
+                            // Источник недоступен — молча ничего не играем
+                        }
+                    }
+
+                    override fun onSurfaceTextureSizeChanged(
+                        st: SurfaceTexture, width: Int, height: Int
+                    ) {}
+
+                    override fun onSurfaceTextureDestroyed(st: SurfaceTexture): Boolean {
+                        player.stop()
+                        return true
+                    }
+
+                    override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
+                }
+            }
+        },
+        modifier = modifier
+            .fillMaxWidth()
+            .height(videoHeight)
+            .alpha(videoAlpha * fade.value)
+    )
+}
+
+// Скан-ролик t3.mp4: играет один раз без звука, после конца
+// последний кадр плавно тает 5 секунд, затем onFinished гасит поле.
+@Composable
+fun ScanVideoBottom(modifier: Modifier, onFinished: () -> Unit) {
+    BottomVideo(
+        resourceId = R.raw.t3,
+        modifier = modifier,
+        holdOnLastFrame = Duration.ZERO,
+        fadeOut = SCAN_VIDEO_FADE,
+        onLoopEnd = onFinished,
+        restartAfterPause = false,
+        videoAlpha = SCAN_VIDEO_ALPHA
+    )
+}
+
+// Финальный ролик tf.mp4: играет один раз, последний кадр плавно тает
+// за 5 секунд, затем вызывается onFinished — поле плеера уходит с экрана.
+// Запускается по подключению и по переключению входа на AUX.
+@Composable
+fun ConnectVideoBottom(modifier: Modifier, onFinished: () -> Unit) {
+    BottomVideo(
+        resourceId = R.raw.tf,
+        modifier = modifier,
+        holdOnLastFrame = Duration.ZERO,
+        fadeOut = CONNECT_VIDEO_FADE,
+        onLoopEnd = onFinished,
+        restartAfterPause = false,
+        videoAlpha = CONNECT_VIDEO_ALPHA
+    )
+}
+
 // ======== UI ========
 
 class MainActivity : ComponentActivity() {
@@ -415,13 +586,26 @@ fun App() {
     var volume by remember { mutableFloatStateOf(15f) }
     var inputName by remember { mutableStateOf("—") }
     var autoTarget by remember { mutableStateOf<String?>(null) }
+    var showScanVideo by remember { mutableStateOf(true) }
+    var showConnectVideo by remember { mutableStateOf(false) }
     val devices = remember { mutableStateListOf<BluetoothDevice>() }
 
     ble.onLog = { logs.add(it) }
     ble.onStatus = { status = it }
-    ble.onConnected = { connState = ConnState.CONNECTED }
-    ble.onDisconnected = { connState = ConnState.IDLE }
-    ble.onInputChanged = { inputName = if (it == 1) "BT" else "AUX" }
+    ble.onConnected = {
+        connState = ConnState.CONNECTED
+        showConnectVideo = true   // подключение готово — играем финальный ролик
+    }
+    ble.onDisconnected = {
+        connState = ConnState.IDLE
+        showConnectVideo = false  // при обрыве финальный ролик не нужен
+    }
+    ble.onInputChanged = {
+        inputName = if (it == 1) "BT" else "AUX"
+        // Переключение на AUX: показываем финальный ролик,
+        // он сам погаснет после затухания последнего кадра
+        if (it == 2) showConnectVideo = true
+    }
     ble.onVolumeChanged = { if (it in 0..30) volume = it.toFloat() }
 
     val needed = buildList {
@@ -495,6 +679,7 @@ fun App() {
         }
         devices.clear()
         connState = ConnState.SCANNING
+        showScanVideo = true   // новый поиск — скан-ролик играет заново
         val settings = ScanSettings.Builder()
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
@@ -558,6 +743,24 @@ fun App() {
     Box(modifier = Modifier.fillMaxSize()) {
         // Волны — позади всего интерфейса, на весь экран
         SinWavesBackground()
+
+        // Скан-ролик внизу: от запуска до подключения;
+        // после затухания последнего кадра поле уходит
+        if (connState != ConnState.CONNECTED && showScanVideo) {
+            ScanVideoBottom(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                onFinished = { showScanVideo = false }
+            )
+        }
+
+        // Финальный ролик: по подключению и по переключению на AUX;
+        // последний кадр тает 5 секунд, затем поле гаснет
+        if (showConnectVideo) {
+            ConnectVideoBottom(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                onFinished = { showConnectVideo = false }
+            )
+        }
 
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
