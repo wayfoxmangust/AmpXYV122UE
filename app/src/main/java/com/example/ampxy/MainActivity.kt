@@ -46,9 +46,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Equalizer
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -127,6 +131,35 @@ private val HANDSHAKE = byteArrayOf(
     0x7E, 0x07, 0xAA.toByte(), 0x00, 0x70, 0x01, 0x9F.toByte()
 )
 
+// Источники по протоколу: SD 03 · USB 04 · BT 14 · sound card 15/17 · AUX 16
+const val SRC_SD = 0x03
+const val SRC_USB = 0x04
+const val SRC_BT = 0x14
+const val SRC_AUX = 0x16
+
+// Порядок перебора входов одной кнопкой. Если какие-то из них
+// на плате не используются — просто уберите из списка
+private val SOURCES_ORDER = listOf(SRC_BT, SRC_AUX, SRC_SD, SRC_USB)
+
+fun sourceName(code: Int): String = when (code) {
+    SRC_SD -> "SD"
+    SRC_USB -> "USB"
+    SRC_BT -> "BT"
+    0x15, 0x17 -> "SCARD"
+    SRC_AUX -> "AUX"
+    else -> "—"
+}
+
+// EQ-пресеты по протоколу: 09 normal … 0E country, кастомный 0F — не перебираем
+private val EQ_ORDER = listOf(
+    0x09 to "Normal",
+    0x0A to "Rock",
+    0x0B to "Pop",
+    0x0C to "Classical",
+    0x0D to "Jazz",
+    0x0E to "Country"
+)
+
 // Состояния главного автомата
 enum class ConnState { IDLE, SCANNING, CONNECTED }
 
@@ -141,8 +174,25 @@ class BleController(private val mainHandler: Handler) {
     var onStatus: ((String) -> Unit)? = null
     var onConnected: (() -> Unit)? = null
     var onDisconnected: (() -> Unit)? = null
-    var onInputChanged: ((Int) -> Unit)? = null
     var onVolumeChanged: ((Int) -> Unit)? = null
+    // Колбэки инициализации: реальные значения с платы приходят статус-фреймами
+    var onSourceChanged: ((Int) -> Unit)? = null
+    var onEffectChanged: ((Int) -> Unit)? = null
+    var onPlayChanged: ((Boolean) -> Unit)? = null
+
+    // Последние подтверждённые платой значения; null — статус ещё не приходил.
+    // knownEffect UI не использует (кнопка EQ перебирает пресеты), но храним
+    // для будущих задач
+    var knownSource: Int? = null
+        private set
+    var knownEffect: Int? = null
+        private set
+    var knownVolume: Int? = null
+        private set
+
+    // Контекст для prefs и виджета — applicationContext,
+    // чтобы не держать ссылку на активность
+    private var appCtx: Context? = null
 
     // Соединение полностью готово к отправке команд:
     // GATT открыт, характеристика найдена, подписка на ответы включена
@@ -157,6 +207,7 @@ class BleController(private val mainHandler: Handler) {
 
     fun connect(context: Context, device: BluetoothDevice) {
         disconnect()
+        appCtx = context.applicationContext
         onStatus?.invoke("Подключаюсь…")
         // Запоминаем устройство для автоподключения при следующем запуске
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {
@@ -188,17 +239,20 @@ class BleController(private val mainHandler: Handler) {
         onDisconnected?.invoke()
     }
 
-    // Сборка фрейма: 7E [длина всего фрейма] [команда] [данные] [контрольная сумма]
+    // Сборка фрейма по протоколу: 7E LEN CMD [payload] SUM_H SUM_L.
+    // LEN — полная длина фрейма, включая 7E и оба байта чексуммы.
+    // SUM — 16-битная сумма всех байтов до чексуммы, big-endian.
     fun frame(cmd: Int, data: ByteArray = ByteArray(0)): ByteArray {
-        val len = 3 + data.size + 1
+        val len = 3 + data.size + 2
         val out = ByteArray(len)
         out[0] = 0x7E
         out[1] = len.toByte()
         out[2] = cmd.toByte()
         data.copyInto(out, 3)
         var s = 0
-        for (i in 0 until len - 1) s += out[i].toInt() and 0xFF
-        out[len - 1] = (s and 0xFF).toByte()
+        for (i in 0 until len - 2) s += out[i].toInt() and 0xFF
+        out[len - 2] = ((s / 256) and 0xFF).toByte()
+        out[len - 1] = (s % 256).toByte()
         return out
     }
 
@@ -224,17 +278,50 @@ class BleController(private val mainHandler: Handler) {
     }
 
     fun setVolume(level: Int) {
-        // 7E 0F 1D [vol] 00×11 CS — уровень 0..30
-        val data = ByteArray(12)
+        // 7E 0F 1D VV 00×9 — уровень 0..30 абсолютным значением
+        val data = ByteArray(10)
         data[0] = level.toByte()
         sendFrame(0x1D, data)
+        // Оптимистичное обновление: виджет видит результат сразу,
+        // статус с платы потом подтвердит или скорректирует
+        knownVolume = level
         onVolumeChanged?.invoke(level)
+        persistWidget(vol = level)
     }
 
-    fun inputPrev()  = sendFrame(0x14, byteArrayOf(0)).also { onInputChanged?.invoke(1) } // BT
-    fun inputNext()  = sendFrame(0x16, byteArrayOf(0)).also { onInputChanged?.invoke(2) } // AUX
-    fun queryVersion() = sendFrame(0x1E, byteArrayOf(0))
-    fun queryStatus()  = sendFrame(0x1F, byteArrayOf(0))
+    // Источники и пресеты EQ — короткие команды без payload: 7E 05 <код>
+    fun setSource(code: Int) {
+        sendFrame(code)
+        persistWidget(idx = widgetIdx(code))
+    }
+    fun setEffect(code: Int) = sendFrame(code)
+    fun queryVersion() = sendFrame(0x1E)
+    fun queryStatus() = sendFrame(0x1F)
+
+    // Чтение AE10 — полный refresh: плата вернёт статус-фрейм и
+    // дополнительно запушит настройки (1F) и имя (20) нотификациями
+    fun readStatus() {
+        val g = gatt ?: return
+        val c = tx ?: return
+        safe { g.readCharacteristic(c) }
+    }
+
+    // Индекс для двухпозиционного виджета: BT → 0, AUX → 1,
+    // остальные источники виджет покажет как BT — он двухпозиционный
+    private fun widgetIdx(code: Int): Int = when (code) {
+        SRC_BT -> 0
+        SRC_AUX -> 1
+        else -> 0
+    }
+
+    // Единая точка записи состояния виджета: prefs + перерисовка
+    private fun persistWidget(idx: Int? = null, vol: Int? = null) {
+        val ctx = appCtx ?: return
+        val p = ctx.getSharedPreferences(AmpBleService.PREFS, Context.MODE_PRIVATE)
+        if (idx != null) p.edit { putInt(AmpBleService.KEY_INPUT, idx) }
+        if (vol != null) p.edit { putInt(AmpBleService.KEY_VOL, vol) }
+        if (idx != null || vol != null) AmpWidgetProvider.updateAll(ctx)
+    }
 
     private val callback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
@@ -309,7 +396,7 @@ class BleController(private val mainHandler: Handler) {
             }
         }
 
-        // Хэндшейк и запросы шлём только после подтверждения подписки
+        // Хэндшейк, запросы и первичное чтение статуса — только после подписки
         override fun onDescriptorWrite(g: BluetoothGatt, d: BluetoothGattDescriptor, status: Int) {
             if (d.characteristic.uuid != NOTIF_UUID) return
             if (status == BluetoothGatt.GATT_SUCCESS) {
@@ -321,10 +408,22 @@ class BleController(private val mainHandler: Handler) {
                 send(HANDSHAKE)
                 queryVersion()
                 queryStatus()
+                // Полная инициализация состояния: статус + настройки + имя
+                readStatus()
                 onConnected?.invoke()
             } else {
                 log("Ошибка записи CCCD: код $status")
             }
+        }
+
+        override fun onCharacteristicRead(
+            g: BluetoothGatt,
+            characteristic: BluetoothGattCharacteristic,
+            value: ByteArray,
+            status: Int
+        ) {
+            if (characteristic.uuid != CMD_UUID) return
+            if (value.isNotEmpty()) log("← read: " + value.joinToString(" ") { "%02X".format(it) })
         }
 
         override fun onCharacteristicChanged(
@@ -347,36 +446,73 @@ class BleController(private val mainHandler: Handler) {
         }
     }
 
+    // Разбор ответов платы. Особенность протокола: в статус-фреймах
+    // (LEN 0B и 0F) байта команды нет — вместо него два байта токена,
+    // поля SRC/PLAY/VOL/LOOP/EFF начинаются с байта 4
     private fun handleNotification(data: ByteArray) {
         if (data.isEmpty()) return
         val hex = data.joinToString(" ") { "%02X".format(it) }
-        if (data[0] == 0x7E.toByte() && data.size >= 4) {
-            val cs = data.last().toInt() and 0xFF
-            val s = data.dropLast(1).sumOf { it.toInt() and 0xFF } and 0xFF
-            val okMark = if (s == cs) "" else " (CS!)"
-            val cmd = data[2].toInt() and 0xFF
-            val payload = data.drop(3).dropLast(1)
-            when (cmd) {
-                0x1E -> {
-                    val text = payload.toByteArray().toString(Charsets.US_ASCII)
-                    log("← Версия: ${text.replace(Regex("[^\\x20-\\x7E]"), "?")}")
-                }
-                0x20 -> {
-                    val text = payload.toByteArray().toString(Charsets.US_ASCII)
-                    log("← Имя: ${text.replace(Regex("[^\\x20-\\x7E]"), "?")}")
-                }
-                0x1F -> if (payload.size >= 3) {
-                    val vol = payload[2].toInt() and 0xFF
-                    onStatus?.invoke("Статус: громкость $vol/30")
-                    onVolumeChanged?.invoke(vol)
-                }
-                else -> log("← [$hex]$okMark")
-            }
-            if (cmd != 0x1E && cmd != 0x20) {
-                log("← [$hex]$okMark")
-            }
-        } else {
+        if (data[0] != 0x7E.toByte() || data.size < 5) {
             log("← [$hex] (${data.size} байт)")
+            return
+        }
+        val declared = data[1].toInt() and 0xFF
+        val okLen = declared == data.size
+        var s = 0
+        for (i in 0 until data.size - 2) s += data[i].toInt() and 0xFF
+        val csOk = (s / 256) == (data[data.size - 2].toInt() and 0xFF) &&
+                (s % 256) == (data.last().toInt() and 0xFF)
+        val mark = (if (okLen) "" else " LEN!") + (if (csOk) "" else " CS!")
+
+        // Статус-фрейм: 7E 0B T1 T2 SRC PLAY VOL LOOP EFF ss ss
+        // или 7E 0F T1 T2 SRC PLAY VOL LOOP EFF V1 V2 V3 V4 ss ss
+        if ((declared == 0x0B || declared == 0x0F) && data.size >= 9) {
+            val src = data[4].toInt() and 0xFF
+            val play = data[5].toInt() and 0xFF
+            val vol = data[6].toInt() and 0xFF
+            val loop = data[7].toInt() and 0xFF
+            val eff = data[8].toInt() and 0xFF
+            // Фиксация подтверждённого состояния + запись в виджет
+            knownSource = src
+            knownEffect = eff
+            if (vol in 0..30) knownVolume = vol
+            persistWidget(
+                idx = widgetIdx(src),
+                vol = if (vol in 0..30) vol else null
+            )
+            val ver = if (declared == 0x0F && data.size >= 13)
+                data.copyOfRange(9, 13).toString(Charsets.US_ASCII) + " " else ""
+            log("← Статус: SRC=%02X PLAY=%02X VOL=$vol LOOP=%02X EFF=%02X $ver$mark"
+                .format(src, play, loop, eff))
+            onSourceChanged?.invoke(src)
+            onPlayChanged?.invoke(play == 0x02)
+            if (vol in 0..30) onVolumeChanged?.invoke(vol)
+            onEffectChanged?.invoke(eff)
+            return
+        }
+
+        val cmd = data[2].toInt() and 0xFF
+        val payload = data.copyOfRange(3, data.size - 2)
+        when (cmd) {
+            0x1E -> {
+                val text = payload.toString(Charsets.US_ASCII)
+                    .replace(Regex("[^\\x20-\\x7E]"), "?")
+                log("← Версия: $text$mark")
+            }
+            0x1F -> {
+                // Настройки: 7E 10 1F TONE PWEN VOL P1..P4 ss ss
+                if (payload.size >= 3) {
+                    val vol = payload[2].toInt() and 0xFF
+                    if (vol in 0..30) onVolumeChanged?.invoke(vol)
+                }
+                log("← Настройки: [$hex]$mark")
+            }
+            0x20 -> {
+                val text = payload.take(10).toByteArray().toString(Charsets.US_ASCII)
+                    .replace(Regex("[^\\x20-\\x7E]"), "?")
+                log("← Имя: $text$mark")
+            }
+            else -> log("← [$hex]$mark")
         }
     }
 }
@@ -590,7 +726,10 @@ fun App() {
     var menuOpen by remember { mutableStateOf(false) }
     var permissionGranted by remember { mutableStateOf(false) }
     var volume by remember { mutableFloatStateOf(15f) }
-    var inputName by remember { mutableStateOf("—") }
+    // null — значения ещё не подтверждены платой, кнопки ждут статус
+    var srcCode by remember { mutableStateOf<Int?>(null) }
+    var eqCode by remember { mutableStateOf<Int?>(null) }
+    var playing by remember { mutableStateOf(false) }
     var autoTarget by remember { mutableStateOf<String?>(null) }
     var showScanVideo by remember { mutableStateOf(true) }
     var showConnectVideo by remember { mutableStateOf(false) }
@@ -600,30 +739,29 @@ fun App() {
     ble.onStatus = { status = it }
     ble.onConnected = {
         connState = ConnState.CONNECTED
+        // До первого статус-фрейма держим значения неизвестными
+        srcCode = null
+        eqCode = null
+        playing = false
         showConnectVideo = true   // подключение готово — играем финальный ролик
     }
     ble.onDisconnected = {
         connState = ConnState.IDLE
+        srcCode = null
+        eqCode = null
         showConnectVideo = false  // при обрыве финальный ролик не нужен
     }
-    ble.onInputChanged = {
-        inputName = if (it == 1) "BT" else "AUX"
-        // Переключение на AUX: показываем финальный ролик,
-        // он сам погаснет после затухания последнего кадра
-        if (it == 2) showConnectVideo = true
-        // Виджет: фиксируем состояние и перерисовываем
-        context.getSharedPreferences(AmpBleService.PREFS, Context.MODE_PRIVATE)
-            .edit { putInt(AmpBleService.KEY_INPUT, it - 1) }
-        AmpWidgetProvider.updateAll(context)
-    }
+    // Prefs и виджет обновляет контроллер, UI здесь только показывает
     ble.onVolumeChanged = {
-        if (it in 0..30) {
-            volume = it.toFloat()
-            context.getSharedPreferences(AmpBleService.PREFS, Context.MODE_PRIVATE)
-                .edit { putInt(AmpBleService.KEY_VOL, it) }
-            AmpWidgetProvider.updateAll(context)
-        }
+        volume = it.toFloat()
     }
+    ble.onSourceChanged = { src ->
+        srcCode = src
+        // Переключение на AUX: финальный ролик, он сам погаснет
+        if (src == SRC_AUX) showConnectVideo = true
+    }
+    ble.onEffectChanged = { eqCode = it }
+    ble.onPlayChanged = { playing = it }
 
     val needed = buildList {
         if (Build.VERSION.SDK_INT >= 31) {
@@ -766,6 +904,26 @@ fun App() {
     )
     val buttonAlpha = if (connState == ConnState.SCANNING) pulse else 1f
 
+    // Следующий вход в цикле перебора. Если текущий не входит в список
+    // (плата стоит на неизвестном источнике) — начинаем с первого
+    fun nextSource(cur: Int?): Int {
+        val idx = cur?.let { c -> SOURCES_ORDER.indexOf(c) }
+        return SOURCES_ORDER[if (idx == null || idx < 0) 0 else (idx + 1) % SOURCES_ORDER.size]
+    }
+
+    // Следующий EQ-пресет. Кастомный (0F) в перебор не входит:
+    // если плата сейчас на нём — первый клик возвращает Normal
+    fun nextEffect(cur: Int?): Int {
+        val idx = cur?.let { c -> EQ_ORDER.indexOfFirst { it.first == c } }
+        return EQ_ORDER[if (idx == null || idx < 0) 0 else (idx + 1) % EQ_ORDER.size].first
+    }
+
+    fun eqName(cur: Int?): String {
+        if (cur == null) return "—"
+        if (cur == 0x0F) return "Custom"
+        return EQ_ORDER.firstOrNull { it.first == cur }?.second ?: "—"
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         // Волны — позади всего интерфейса, на весь экран
         SinWavesBackground()
@@ -794,7 +952,12 @@ fun App() {
         ) {
             Text("AmpXY V1.22 UE", fontSize = 20.sp)
             Text(status, fontSize = 14.sp)
-            Text("Вход: $inputName   Громкость: ${volume.toInt()}/30", fontSize = 14.sp)
+            Text(
+                "Вход: ${srcCode?.let(::sourceName) ?: "—"}   " +
+                        "Громкость: ${volume.toInt()}/30" +
+                        if (playing) "   ▶" else "",
+                fontSize = 14.sp
+            )
 
             // Единственная кнопка-автомат: поиск → меню устройств → подключено
             Box {
@@ -854,15 +1017,46 @@ fun App() {
                 onValueChangeFinished = { ble.setVolume(volume.toInt()) }
             )
 
+            // Пиктограммы вместо текстовых кнопок: Sync — цикл перебора входов,
+            // Equalizer — пресеты. Под иконкой — текущее состояние платы
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = { ble.inputPrev() },
+                    onClick = {
+                        if (connState == ConnState.CONNECTED) {
+                            val target = nextSource(srcCode)
+                            ble.setSource(target)
+                            srcCode = target
+                        }
+                    },
                     modifier = Modifier.weight(1f)
-                ) { Text("BT") }
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Icon(Icons.Outlined.Sync, contentDescription = "Переключить вход")
+                        Text(srcCode?.let(::sourceName) ?: "Вход", fontSize = 12.sp)
+                    }
+                }
+
                 Button(
-                    onClick = { ble.inputNext() },
+                    onClick = {
+                        if (connState == ConnState.CONNECTED) {
+                            val target = nextEffect(eqCode)
+                            ble.setEffect(target)
+                            eqCode = target
+                        }
+                    },
                     modifier = Modifier.weight(1f)
-                ) { Text("AUX") }
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Icon(Icons.Filled.Equalizer, contentDescription = "Режим эквалайзера")
+                        Text(if (eqCode == null) "EQ" else eqName(eqCode), fontSize = 12.sp)
+                    }
+                }
             }
 
             if (DEBUG_DIAG) {

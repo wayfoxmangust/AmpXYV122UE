@@ -52,20 +52,26 @@ class AmpBleService : Service() {
             ACTION_SET_VOL -> {
                 val vol = intent.getIntExtra(EXTRA_VOL, -1)
                 if (vol in 0..MAX_VOL) {
-                    prefs().edit().putInt(KEY_VOL, vol).apply()
-                    AmpWidgetProvider.updateAll(this)
                     if (BleHub.isReady) {
+                        // prefs и виджет обновит контроллер внутри setVolume
                         ble.setVolume(vol)
                     } else {
-                        Log.w(TAG, "SET_VOL vol=$vol пропущен: нет соединения, подключаюсь")
+                        // Пока нет связи — сохраняем и показываем на виджете;
+                        // после подключения плата пришлёт свой статус и
+                        // состояние сверится с реальностью
+                        prefs().edit().putInt(KEY_VOL, vol).apply()
+                        AmpWidgetProvider.updateAll(this)
+                        Log.w(TAG, "SET_VOL vol=$vol отложен: нет соединения, подключаюсь")
                         connectIfNeeded()
                     }
                 }
             }
             ACTION_NEXT_INPUT -> {
                 if (BleHub.isReady) {
-                    // Виджет циклит индекс 0↔1; шлём команду для нового входа
-                    if (prefs().getInt(KEY_INPUT, 0) == 0) ble.inputPrev() else ble.inputNext()
+                    // Виджет двухпозиционный: BT ↔ AUX, независимо от того,
+                    // стоит ли плата на SD/USB. Команда — абсолютный код входа
+                    val target = if (ble.knownSource == SRC_BT) SRC_AUX else SRC_BT
+                    ble.setSource(target)
                 } else {
                     Log.w(TAG, "NEXT_INPUT пропущен: нет соединения, подключаюсь")
                     connectIfNeeded()
@@ -76,6 +82,10 @@ class AmpBleService : Service() {
         return START_STICKY
     }
 
+    // Внимание: контроллер общий, disconnect разорвёт связь и приложению.
+    // Сервис гасится только при удалении последнего виджета (onDeleted) —
+    // если в этот момент приложение на экране, пользователю достаточно
+    // снова нажать «Искать XYV122UE»
     override fun onDestroy() {
         ble.disconnect()
         super.onDestroy()
@@ -117,6 +127,8 @@ class AmpBleService : Service() {
         const val KEY_VOL = "vol"
         const val KEY_INPUT = "input"
         const val MAX_VOL = 30
+
+        // Размерность виджетного цикла (BT ↔ AUX), не число входов платы
         const val INPUT_COUNT = 2
 
         // Хранилище приложения с адресом усилителя — как в MainActivity

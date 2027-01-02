@@ -2,7 +2,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Полоска громкости: половина высоты, по центру вертикали -->
+    <!-- Полоска громкости: 20% высоты, по центру вертикали -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -11,14 +11,16 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="2" />
 
         <ProgressBar
             android:id="@+id/volBar"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="2"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
             android:max="30"
             android:progress="15"
             android:progressDrawable="@drawable/vol_bar" />
@@ -26,13 +28,14 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="2" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:baselineAligned="false">
 
         <TextView
             android:id="@+id/tvVolDown"
@@ -40,7 +43,8 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:paddingStart="8dp"
-            android:text="V−"
+            android:paddingEnd="8dp"
+            android:text="@string/vol_down"
             android:textColor="#FFFFFF"
             android:textSize="11sp" />
 
@@ -50,7 +54,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="BT"
+            android:text="@string/input_default"
             android:textColor="#FFFFFF"
             android:textSize="11sp" />
 
@@ -59,8 +63,9 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
+            android:paddingStart="8dp"
             android:paddingEnd="8dp"
-            android:text="V+"
+            android:text="@string/vol_up"
             android:textColor="#FFFFFF"
             android:textSize="11sp" />
     </LinearLayout>
@@ -76,7 +81,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:baselineAligned="false">
 
         <FrameLayout
             android:id="@+id/zoneLeft"
