@@ -1,18 +1,16 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Фон: полупрозрачная тёмная дорожка на всю высоту -->
+    <!-- Фон: приглушённые сегменты-деления на всю ширину -->
     <item android:id="@android:id/background">
-        <shape android:shape="rectangle">
-            <corners android:radius="5dp" />
-            <solid android:color="#33222233" />
-        </shape>
+        <bitmap
+            android:src="@drawable/vol_seg_off"
+            android:tileModeX="repeat" />
     </item>
-    <!-- Прогресс: розовая полоса, обрезанная по уровню громкости -->
+    <!-- Прогресс: розовые сегменты, обрезанные по уровню громкости -->
     <item android:id="@android:id/progress">
         <clip>
-            <shape android:shape="rectangle">
-                <corners android:radius="5dp" />
-                <solid android:color="#FF69B4" />
-            </shape>
+            <bitmap
+                android:src="@drawable/vol_seg_on"
+                android:tileModeX="repeat" />
         </clip>
     </item>
 </layer-list>
